@@ -1,0 +1,16 @@
+quantity,wire,F1_lbf,exponent
+table,M,400.2,1.840
+table,XM,471.7,1.741
+direct fit to the nominal loads,XM,489.5,1.726
+exponent 5/3 imposed,XM,473.9,1.667
+table,0,339.7,1.701
+direct fit to the nominal loads,0,352.6,1.682
+exponent 5/3 imposed,0,342.7,1.667
+table,1,262.3,1.565
+direct fit to the nominal loads,1,279.3,1.422
+exponent 5/3 imposed,1,261.5,1.667
+"ASTM A228 minimum, 0.028-0.063 in",music spring wire,384.7,1.840
+5/3: notes,,,1672
+5/3: notes whose wire type changes,,,29
+5/3: largest change of B with the types kept (points),,,1.33
+5/3: notes over / under,,,0 / 1

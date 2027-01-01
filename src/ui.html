@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paper II One-Pass Restringing Calculator</title>
+<meta name="claude:search" content="A dark technical calculator for piano restringing. Paste or load measured string data (speaking length, wire diameters, strings per note); it computes a new plain-wire gauge schedule, bass-break tension and impedance jump, load ratios and a Z profile chart. Also known as a piano string scaling or rescaling calculator.">
+<style>
+:root{color-scheme:dark;--bg:#111;--s1:#1a1a1a;--s2:#202020;--bd:#2c2c2c;--am:#c8913a;--am2:#e6b86a;--am3:#7a5018;--tx:#d6cfc4;--mu:#8a8174;--lt:#bab2a6;
+--gn:#5aab6a;--yn:#c8a040;--rd:#d06a58;--cy:#5ab8c8;--mono:ui-monospace,'JetBrains Mono',Menlo,Consolas,monospace;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-family:var(--mono);font-size:13px;line-height:1.6}
+header{padding:20px 26px 14px;border-bottom:1px solid var(--bd);background:linear-gradient(150deg,#1a1206 0%,var(--bg) 70%)}
+header h1{font-family:var(--serif);font-size:19px;color:var(--am2)}
+header .sub{font-size:10.5px;letter-spacing:.08em;color:var(--mu)}
+main{max-width:1060px;margin:0 auto;padding:18px 18px 60px}
+.sh{font-family:var(--serif);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--am2);border-bottom:1px solid var(--bd);padding-bottom:5px;margin:22px 0 12px}
+.grid{display:grid;gap:10px}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.f>input:not([type=number]),.f>select{width:100%;min-width:0}
+.cscroll{overflow-x:auto}.cscroll svg{min-width:640px;display:block}
+.f{display:flex;flex-direction:column;gap:3px}
+.f label{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--lt)}
+.f .ht{font-size:10px;color:var(--mu)}
+input,select,textarea{background:var(--s1);border:1px solid var(--bd);color:var(--tx);font-family:var(--mono);font-size:13px;padding:6px 8px;border-radius:3px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--am)}
+textarea{width:100%;min-height:190px;font-size:12px;line-height:1.45;resize:vertical}
+.btn{padding:11px 16px;background:var(--am);color:#0c0802;border:none;font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border-radius:3px}
+.btn:hover{background:var(--am2)}
+.btn2{padding:7px 12px;background:var(--s1);border:1px solid var(--am3);color:var(--am2);border-radius:3px;font-family:var(--mono);font-size:12px;cursor:pointer}
+.btn2:hover{background:var(--s2)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.note{font-size:11px;color:var(--mu);line-height:1.75}
+.note b{color:var(--lt)}
+.box{background:var(--s1);border:1px solid var(--bd);border-radius:4px;padding:12px 14px}
+.warn{background:#2a1a10;border:1px solid var(--am3);color:var(--am2);border-radius:4px;padding:8px 12px;font-size:11.5px;margin:8px 0;white-space:pre-wrap}
+.err{background:#3a1414;border:1px solid var(--rd);color:#ffb8a8;border-radius:4px;padding:8px 12px;font-size:12px;margin:8px 0;white-space:pre-wrap}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--bd);border:1px solid var(--bd);border-radius:4px;overflow:hidden}
+.card{background:var(--s1);padding:10px 12px}
+.card .k{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+.card .v{font-size:18px;font-weight:600;color:var(--tx)}
+.card .s{font-size:10.5px;color:var(--lt)}
+.bg{display:inline-block;padding:1px 8px;border-radius:2px;font-size:10.5px;font-weight:700}
+.bg.Well{background:#1a2e1e;color:var(--gn)}.bg.Moderate{background:#2a2408;color:var(--yn)}.bg.Weak{background:#2e1c0a;color:#e09050}.bg.Out{background:#2a1008;color:var(--rd)}
+table.t{width:100%;border-collapse:collapse;font-size:11.5px}
+table.t th{color:var(--am);font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;padding:5px 6px;text-align:right;border-bottom:1px solid var(--bd);position:sticky;top:0;background:var(--s1)}
+table.t td{padding:3px 6px;text-align:right;border-bottom:1px solid #1d1d1d;white-space:nowrap}
+table.t td.l,table.t th.l{text-align:left}
+table.t tr.bt td{border-bottom:2px solid var(--am3)}
+table.t tr.gap td{background:#121a1a}
+.up{color:var(--cy)}.dn{color:#e09050}.mu{color:var(--mu)}
+.bUnder{color:#1a1a1a;background:#e0c050;padding:0 3px;border-radius:3px;font-weight:600}.bOver,.nrec{color:#1a1a1a;background:#e07a3a;padding:0 3px;border-radius:3px;font-weight:600}
+.scroll{max-height:560px;overflow:auto;border:1px solid var(--bd);border-radius:4px}
+details{margin-top:8px}summary{cursor:pointer;color:var(--am2);font-size:12px}
+svg text{font-family:var(--mono)}
+.tabs{display:flex;gap:0;margin-bottom:10px}
+.tabs button{background:var(--s1);border:1px solid var(--bd);color:var(--lt);padding:6px 14px;font-family:var(--mono);font-size:12px;cursor:pointer}
+.tabs button.on{background:var(--am3);color:#fff;border-color:var(--am)}
+@media(max-width:720px){.g4,.g3,.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card,.note,.ht{overflow-wrap:anywhere}}
+</style>
+</head>
+<body>
+<header style="display:flex;align-items:center;gap:16px"><img id="mark" src="data:image/png;base64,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" alt="Piano Cat Café, the author's mark" width="52" height="52" style="border-radius:50%;flex:none;border:1px solid #7a5018"><div>
+  <h1>One-Pass Restringing Calculator <span style="font-size:13px;color:var(--cy)">— Paper II</span></h1>
+  <p class="sub">Morito Kawamura · Z = K<sub>Z</sub>N<sup>α</sup>3<sup>½−α</sup>T/(F′L), K<sub>Z</sub> = 528 937, α = 0.345 · calculator <span id="ver"></span></p>
+</div></header>
+<main>
+
+<div class="box note">
+  <b>What it does.</b> For a full restringing with the frame, bridges, speaking lengths and pairing kept as they are, the calculator
+  re-designs the plain-wire gauges (lp..88, one-pass procedure), the wound gap notes (if any) and the bass Z line, and reports the
+  BTB Z jump J<sub>Z</sub>, the tension ratio J<sub>T</sub>, the load ratios Q (new ΣNT / current ΣNT per region) and T<sub>p</sub><sup>min</sup>.
+  The reference is the <b>strings currently on the piano</b> (they are known to be carried by this frame), not a factory specification.
+  It gives a design for checking, not a manufacturing order. The gap bar in ③ switches between the measured gap (As built), the gap proposed by the least-gap rule (Proposed) and one more or one fewer wound gap note; the final choice belongs to the technician and the owner.<br>
+  <b>Pitch.</b> Enter the pitch the piano is tuned to now (baseline) and the pitch wanted after restringing. Older pianos were not necessarily designed at 440 Hz (435 Hz was the European standard from 1859/1885; 440 Hz became the American industry norm in 1926 and the international standard in 1939). Choosing a higher pitch is the owner's decision; the calculator shows the extra load in Q (435 → 442 Hz alone adds 3.2 %, close to the whole Moderate band). Because the Q limits also act on the design (T<sub>Bt</sub> lowering, §5 slope relaxation), a pitch raise can change the gauges.
+</div>
+
+<details class="box note" id="howto"><summary><b>How to use</b> (short guide)</summary>
+<div style="margin:6px 0 0">Full manual in the browser: <a href="https://cathedrale-engloutie.github.io/p2-calc/doc/p2calc_manual.html#en" target="_blank" rel="noopener">English</a>, <a href="https://cathedrale-engloutie.github.io/p2-calc/doc/p2calc_manual.html#ja" target="_blank" rel="noopener">日本語</a>. The manual and the calculator are kept at <a href="https://doi.org/10.5281/zenodo.25386244" target="_blank" rel="noopener">doi.org/10.5281/zenodo.25386244</a>. Paper: <a href="https://doi.org/10.5281/zenodo.25386137" target="_blank" rel="noopener">doi.org/10.5281/zenodo.25386137</a></div>
+<ol style="margin:6px 0 4px 18px;padding:0">
+  <li><b>Load the piano.</b> Choose a <i>Sample</i> in ①, or paste a survey into ② (columns m, L, d, D, N, wr; see <i>Input format</i> below). Set m<sub>Bt</sub> and the wrap material of the current bass strings.</li>
+  <li><b>Set the pitch.</b> A4 now = the pitch the piano is tuned to today (baseline for Q); A4 after = the pitch wanted after restringing.</li>
+  <li><b>▶ Calculate.</b> The design is made <i>as built</i> (gap as measured). Read the cards in ③, then every line of the notes box under them.</li>
+  <li><b>Gap bar.</b> <i>Proposed</i> runs the gap study ⑥ and shows the gap chosen by the least-gap rule, with the reason; − / + show one wound gap note fewer or more. <i>As built</i> returns to the measured gap.</li>
+  <li><b>Export.</b> <i>Result CSV</i> (it can be loaded again with <i>Load CSV</i>, also by a colleague: the current strings, the settings, the gap and the wire types come back) and <i>SVG</i> (Z, B%, I4 or all three) describe the design now shown; set the gap bar and the wire types first.</li>
+  <li><b>Wire types.</b> <i>Wire (new design)</i> in ① chooses the steel for the new strings: Mix, Röslau only or Paulello only. It changes B% only; it can be switched after the calculation.</li>
+</ol>
+<div style="margin:4px 0 2px">Quick judging (Well / Moderate / Weak; beyond: Out): J<sub>Z</sub> Well &lt; 154 ¢, Moderate &lt; 263 ¢, Weak &lt; 450 ¢ (never below J<sub>Z</sub><sup>floor</sup>) · Q Well &lt; 1.017, Moderate &lt; 1.035, Weak &lt; 1.053 · Q<sub>bass</sub> ≤ 1.10 · gap T ok ≥ 154.9 lbf, allowed ≥ 142.8 lbf · B% now: <span class="bUnder">under</span> &lt; 39 %, <span class="bOver">over</span> above 57.96 % (plain) / 54.7 % (core).<br>
+Check on the piano: hitch pins for any gap layout other than as built, wound strings with the string maker, and every note within about 6 notes of the break when the survey is simplified. The final choice belongs to the technician and the owner.</div>
+</details>
+
+<p class="sh">① Instrument</p>
+<div class="grid g4">
+  <div class="f"><label>Name</label><input id="name" placeholder="e.g. Steinway B #539k"></div>
+  <div class="f"><label>A4 now / after (Hz)</label><div class="row" style="gap:6px;flex-wrap:nowrap"><select id="a4now" title="pitch the piano is tuned to now"><option>435</option><option selected>440</option><option>441</option><option>442</option><option>443</option></select><span class="mu">→</span><select id="a4" title="pitch after restringing"><option>435</option><option selected>440</option><option>441</option><option>442</option><option>443</option></select></div><span class="ht">now: baseline load for Q · after: the new design. A raise shows up in Q as (A4<sub>after</sub>/A4<sub>now</sub>)<sup>2</sup>.</span></div>
+  <div class="f"><label>Z<sub>1</sub> offset (¢, technician)</label><input id="z1off" type="number" value="0" step="5" style="width:90px"><span class="ht">0 = the rule's Z<sub>1</sub>. A shift of x ¢ moves Λ by about x/2 ¢. Kept as entered: the Z<sub>1</sub> stages do not move it back; a broken limit is reported, not corrected.</span></div>
+  <div class="f"><label>Stretch</label><select id="stretch"><option value="1">Railsback (Paper I)</option><option value="0">none (ET)</option></select></div>
+  <div class="f"><label>Stringing</label><select id="stringing"><option value="pair">pair (loop) — default</option><option value="single">single-string (one wire per string)</option></select></div>
+</div>
+<div class="grid g4" style="margin-top:10px">
+  <div class="f"><label>Eye singles (optional)</label><input id="eyes" placeholder="e.g. 35, 47"><span class="ht">plain notes strung with one wire per note inside a run of pairs; blank = inferred from L</span></div>
+  <div class="f"><label>Triplets (optional)</label><input id="trip" placeholder="e.g. 35-37"><span class="ht">notes sharing one wire, e.g. Steinway D 35–37</span></div>
+  <div class="f"><label>Braces, m<sup>brace</sup> (optional)</label><input id="braces" placeholder="e.g. 54, 71"><span class="ht">last note below each treble frame strut; blank = estimated for reference from the jumps of L<sub>m</sub>/L<sub>m+1</sub> within 50 ± 4 and 70 ± 4 (the lowest one that reaches 0.6 of the largest). A type of wire may end there even within one gauge; an entered brace also ends a pair of notes on one wire. Enter the real places if you can: the jump of L need not lie at the brace</span></div>
+  <div class="f"><label>Single trend s (¢/note)</label><input id="sforce" placeholder="auto"><span class="ht">auto = spec §5: if Q fails, relax s (40–85) toward 0 with s<sub>lo</sub> by Rule A, then single trend; a number forces a single trend</span></div>
+  <div class="f"><label>Wire (new design)</label><select id="wire" onchange="wireChanged()"><option value="mix" selected>Mix: Röslau + Paulello XM, 0, 1</option><option value="ro">Röslau only</option><option value="pau">Paulello only: XM, M, 0, 1</option></select><span class="ht">sets B% only; neighbouring notes of one gauge share one type</span></div>
+  <div class="f"><label>Sample</label><select id="sample"><option value="">— load a measured piano —</option></select></div>
+</div>
+
+<p class="sh">② Measured strings</p>
+<div class="tabs"><button id="tabFull" class="on" onclick="setMode('full')">Full survey (every note)</button><button id="tabSimp" onclick="setMode('simp')">Simplified survey (selected notes)</button></div>
+<div id="modeNote" class="note"></div>
+<div id="simpFields" class="grid g4" style="display:none;margin:8px 0">
+  <div class="f"><label>m<sub>Bt</sub> (highest wound note on the bass bridge)</label><input id="mbt" type="number"></div>
+  <div class="f"><label>Wrap material (bass)</label><select id="wr"><option value="copper">copper</option><option value="iron">iron</option></select></div>
+  <div class="f"><label>Interpolation</label><select id="interp"><option value="poly">polynomial (spec §1.1)</option><option value="pchip">monotone cubic (PCHIP)</option></select></div>
+</div>
+<textarea id="csv" spellcheck="false" placeholder="m,L,d,D,N,wr&#10;1,2012,1.6,5.9,1,copper&#10;..."></textarea>
+<div class="row" style="margin-top:8px">
+  <button class="btn" onclick="run()">▶ Calculate</button>
+  <button class="btn2" onclick="document.getElementById('file').click()" title="a survey (m, L, d, D, N, wr) or a Result CSV of this calculator">Load CSV (survey or result)</button>
+  <input type="file" id="file" accept=".csv,.txt" style="display:none" onchange="loadFile(this)">
+  <button class="btn2" id="bExp" onclick="exportCSV()" disabled>Result CSV</button>
+  <button class="btn2" id="bSvg" onclick="exportSVG()" disabled>SVG (paper style)</button><select id="svgKind" title="content of the SVG" style="font-size:12px"><option value="Z">Z</option><option value="B">B%</option><option value="I4">I4</option><option value="all">Z + B% + I4</option></select>
+  <span id="status" class="note"></span>
+</div>
+<details><summary>Input format and measuring conventions</summary>
+<div class="note" style="margin-top:6px">
+  Columns: <b>m</b> (1 = A0 … 88 = C8; keys below A0: 0, −1, −2 …), <b>L</b> speaking length in mm, <b>d</b> plain wire or wound core diameter in mm,
+  <b>D</b> outer diameter of a wound string in mm (blank for plain wire), <b>N</b> strings per note, <b>wr</b> wrap material (copper / iron; blank for plain).
+  N may be given only where it changes; it is carried forward. A header row is optional.<br>
+  <b>L</b> is the speaking length: from the agraffe/capo bearing to the front bridge pin, measured roughly centre to centre. Measuring between the speaking-side edges and then adding the radii is equivalent.<br>
+  <b>m<sub>Bt</sub></b> is found as the last note before the speaking length increases (bass/treble bridge change); <b>lp</b> (PWT) is the first plain-wire note above it.
+  Notes between them are wound treble-bridge notes (gap); their Z is re-designed to rise by |s<sup>bass</sup>| per note from the lp-side reference Z<sub>lp</sub><sup>ref</sup> (the gentler-gap methods M1s / M2s may use a rate between |s<sup>lp</sup>| and |s<sup>bass</sup>|). The gap study starts from gap 0 for every piano.<br>
+  Wound tension uses d<sub>eff</sub><sup>2</sup> = A·D<sup>2</sup> + (1−A)·d<sup>2</sup>, A = 0.89 (copper) / 0.79 (iron).
+</div></details>
+<div id="msg"></div>
+<div id="csvBox" style="display:none;margin-top:8px"><div class="row" style="margin-bottom:6px"><button class="btn2" onclick="dlCSV()">Download .csv</button><span class="note">also copied to the clipboard</span></div><textarea id="outcsv" style="min-height:120px" readonly></textarea></div>
+<div id="svgBox" style="display:none;margin-top:8px"><div class="row" style="margin-bottom:6px"><button class="btn2" onclick="copySVG()">Copy SVG code</button><button class="btn2" onclick="dlSVG()">Download .svg</button></div><div id="svgPrev" style="background:#fff;border-radius:4px;padding:6px"></div></div>
+
+<div id="res" style="display:none">
+<p class="sh">③ Result</p>
+<div class="row" id="gapBar" style="margin:2px 0 8px;align-items:center">
+  <span class="note"><b>Gap:</b></span>
+  <button class="btn2" id="gbBuilt" onclick="gapBuilt()" title="the gap as measured (factory / nominal)">As built</button>
+  <button class="btn2" id="gbTheory" onclick="gapTheory()" title="runs the gap study and shows the gap chosen by the least-gap rule (a calculation rule of this calculator, not a final answer)">Proposed</button>
+  <button class="btn2" id="gbMinus" onclick="gapStep(-1)" title="one wound gap note fewer (M1)" style="padding:4px 10px">−</button><span id="gbN" class="note" style="min-width:52px;text-align:center"></span><button class="btn2" id="gbPlus" onclick="gapStep(1)" title="one wound gap note more (M1)" style="padding:4px 10px">+</button>
+  <span id="gbStat" class="note"></span>
+</div>
+<div id="cards" class="cards"></div>
+<div id="notesBox" class="note" style="margin-top:8px"></div>
+<p class="sh">④ Z, B% and inharmonicity</p>
+<div class="note"><b>Z</b> (loudness factor, log scale)</div>
+<div class="box" style="padding:8px"><div id="chart" class="cscroll"></div>
+<div class="note" id="legend"></div></div>
+<div class="note" style="margin-top:12px"><b>B%</b>: tension as a share of the wire's breaking load. Between the two lines the wire works in its usual range; above, breakage becomes likelier; below, the wire works far under its strength, which is commonly said to sound duller.</div>
+<div class="box" style="padding:8px"><div id="chartB" class="cscroll"></div><div id="hand" style="border-top:1px solid var(--bd);margin-top:4px;padding-top:6px">
+  <div class="note"><b>Wire types by hand / タイプを手で変える</b> — tap a point in the chart, then choose. 図の点を押し、下から選びます。 ○ = the automatic choice that was replaced. Buttons: B%, then the position in the window of that type (0 = middle, +100 = ceiling, −100 = floor). ボタンの 3 行目は、そのタイプの範囲の中での位置です(0 が真ん中、+100 が天井、−100 が床)。</div>
+  <div class="row" style="margin:6px 0"><button class="btn2" onclick="handMove(-1)" aria-label="previous group">◀</button><button class="btn2" onclick="handMove(1)" aria-label="next group">▶</button><span class="note" id="hSel"></span><label class="note" style="display:flex;gap:5px;align-items:center"><input type="checkbox" id="hExt"> extend the range / 範囲を広げる</label></div>
+  <div class="row" style="margin:6px 0"><span class="row" id="hBtns"></span><button class="btn2" onclick="handSet(null)">Auto<br><span style="font-size:10px">自動に戻す</span></button><button class="btn2" onclick="handClear()">Clear all<br><span style="font-size:10px">すべて自動</span></button></div>
+  <div id="hList" class="cscroll"></div>
+  <div class="row" style="margin-top:8px"><input id="hNote" placeholder="note / 気づいたこと(任意)" style="flex:1;min-width:200px"><button class="btn2" onclick="handCopy()">Copy the list / 一覧をコピー</button><span class="note" id="hStat"></span></div>
+  <textarea id="hText" spellcheck="false" readonly style="display:none;min-height:150px;margin-top:6px"></textarea>
+</div>
+<div class="note" id="legB" style="border-top:1px solid var(--bd);margin-top:8px;padding-top:8px"></div></div>
+<div class="note" style="margin-top:12px"><b>I<sub>4</sub></b>: how sharp the 4th partial is, in cents, because the wire is stiff.</div>
+<div class="box" style="padding:8px"><div id="chartI" class="cscroll"></div><div class="note" id="legI"></div></div>
+<p class="sh">⑤ Gauge table</p>
+<div class="scroll"><table class="t" id="tbl"></table></div>
+<p class="sh">⑥ Gap study (wound treble-bridge bichords)</p>
+<div class="note" id="gapIntro"></div>
+<div class="row" style="margin:6px 0"><button class="btn2" id="bGap" onclick="runGap()">Run gap study</button><label class="note" style="display:flex;align-items:center;gap:6px">core B%<sup>upper</sup> offset <input id="coreDc" onchange="wireChanged()" type="number" value="-50" step="10" style="width:70px"> ¢</label><button class="btn2" id="bBack" onclick="backToBase()" style="display:none">Show the no-gap design again</button><span id="gapStatus" class="note"></span></div>
+<div class="scroll" id="gapWrap" style="display:none;max-height:none"><table class="t" id="gapTbl"></table></div>
+<div id="gapDetail" class="note" style="margin-top:8px"></div>
+<details><summary>Procedure log</summary><pre id="log" class="note" style="white-space:pre-wrap;margin-top:6px"></pre></details>
+</div>
+
+<p class="sh">Reference: rules and constants</p>
+<div class="note box">
+  <b>Plain-wire trunk.</b> Z<sub>85</sub> = Z̄<sub>84</sub>(83–85, current)·4<sup>−5.2/1200</sup>, nearest 1/40-mm gauge; 40–85 slope s by the ΣT rule in s<sub>D</sub> ≤ s ≤ s<sub>D</sub>/2 (s<sub>D</sub> = −5.2 ¢/note);
+  lp–40 slope by ΣT in 2s<sub>D</sub> ≤ s<sub>lo</sub> ≤ s; rules A, B (wedge), C (half step); closed-window rule; group-wise DP with gauges non-increasing upward.<br><b>Q not reachable.</b> First s (40–85) is relaxed from its free value toward 0 in 0.1-¢ steps, s<sub>D</sub> ≤ s &lt; 0 (Z still strictly decreasing toward the treble), with s<sub>lo</sub> again by Rule A, so the steep lp–40 part is kept; only if no s passes, a single trend s<sub>lo</sub> = s over the same range. The first passing value is kept.<br>
+  <b>One pass.</b> lp-group candidates from the thickest admissible gauge down; propagation (43.3/d̄ ¢ in lp..39, ≤ 1 gauge step in 40..85; braces exempt);
+  plain-trichord floor T<sub>p</sub><sup>floor</sup> = 136.1 lbf on the group geometric mean (m ≤ 35: one step, B%<sub>P1</sub> ≥ 39 % accepted);
+  I4 ceiling only in lp..lp+9; d<sup>min</sup> = 0.775 mm; 85–88 rule.<br>
+  <b>T<sub>Bt</sub>.</b> start 169.7 (N=2) / 147.6 (N=3) lbf = 160·4<sup>−70/1200</sup>(3/N)<sup>α</sup>, lowered by ln J<sub>Z</sub><sup>tgt</sup> = r<sub>B</sub> + ρ(ln J<sub>Z</sub><sup>start</sup> − r<sub>B</sub>), r<sub>B</sub> = 3.875, ρ = 0.9 (Paper II lowering rule), lower bound max(T<sub>Bt</sub><sup>floor</sup> 154.9/136.1, J<sub>T</sub> ≤ 1.6175, J<sub>Z</sub> ≥ 50 + Δ<sub>cb</sub>, Z<sub>Bt</sub><sup>min</sup>);
+  Δ<sub>cb</sub> = min(100, 2·10<sup>5</sup>e<sup>−9L<sub>Bt</sub>/1000</sup>) ¢; lowered 1 ¢ at a time while Q<sub>bass</sub> ≥ 1.035 or Q<sub>BTB</sub> ≥ 1.053.
+  Bass: ln Z linear from Z<sub>1</sub> = 3300·3<sup>(½−α)/2</sup> (= 3593) to Z<sub>Bt</sub>.<br>
+  <b>PWT, plain side.</b> Z<sub>lp</sub><sup>ref</sup> = max(gm Z(lp, lp+1), gm Z(lp..lp+2)), the same rule with or without a gap (the gauge-pair zigzag smoothed): J<sub>Z</sub> = C·ln(Z<sub>Bt</sub>/Z<sub>lp</sub><sup>ref</sup>) when lp = m<sub>Bt</sub>+1, and the gap is built downward from Z<sub>lp</sub><sup>ref</sup>. J<sub>Z</sub><sup>floor</sup> is also kept for the actual neighbour Z<sub>lp</sub>. Slope order |s<sup>bass</sup>| ≥ |s<sup>gap</sup>| ≥ |s<sup>lp3</sup>|, s<sup>lp3</sup> = least-squares ln Z slope over lp..lp+2 (either sign); the lp-zone line covers lp..lp+2 only.<br>
+  <b>Gap.</b> Wound treble-bridge bichords are treble notes: their Z rises by |s<sup>bass</sup>| per note downward from Z<sub>lp</sub><sup>ref</sup> and is never raised note by note. Gap tension: ok = every gap note ≥ 154.9 lbf; allowed = ≥ 142.8 lbf and geomean(T<sub>lp</sub>, T<sub>lp+1</sub>) ≥ 141.7 lbf; otherwise not rec. A gap is recommended only if the gap-0 design has J<sub>Z</sub> ≥ 154 and J<sub>Z</sub> &gt; J<sub>Z</sub><sup>floor</sup> + 2|s<sup>bass</sup>|. <b>Least-gap rule</b> (the proposed gap): among variants meeting Q, with cores within the recommended limits, gap tension ok / allowed and s<sup>lp3</sup> within its bound, the smallest n with J<sub>Z</sub> ≤ J<sub>Z</sub><sup>floor</sup> + 2|s<sup>bass</sup>| (then the least J<sub>Z</sub>, then the least T<sub>Bt</sub>); if none reaches it, the least J<sub>Z</sub>. Gap bar in ③: As built (the measured gap) · Proposed (least-gap rule) · − / + one wound gap note (M1; a factory gap is first set aside, factory N kept). When the gap is re-arranged the as-built grouping above the as-built lp is kept (a gap boundary inside an as-built pair is allowed and reported); plain notes left inside a factory gap are grouped freely. Hitch pins are counted on the strict side (wound = one pin per string, plain group = strings ÷ 2 rounded up) and any re-arranged layout is marked “check on the piano”; a shortage is met by both eyes of a bichord on one pin (Parsons, GA1 retrofit) or an added pin, with the shared-pin load compared with the ≈ 2 × 200 lbf loops carried at lp in Steinway D and Seiler 206. The calculator recommends the smallest intervention; the final choice belongs to the technician on site, who knows the real sound, together with the owner.<br>
+  <b>Bass cores.</b> For 1..m<sub>Bt</sub> the core d follows the rule of the Paper I supplement: d<sub>1</sub> from L<sub>1</sub>; d<sub>Bt</sub> = (T<sub>Bt</sub>/(150·√1.5))<sup>1/4</sup>·38/40; between them a geometric interpolation linear in σ = m + 3N gives the target; the gauge cores are then chosen together: at most one step between neighbours of one N, two or more notes on one core as far as possible, and the step of the core inharmonicity I<sub>4</sub> ∝ d⁴/(T L²) where N changes near the trend of the notes on both sides. How much sharing is asked follows the target itself: with x gauge steps per note in an N group, full weight up to x = 0.5, none at x = 1 (no limit on L is used). Where the target cores allow single winding on every bass note (D/d ≤ 3), the gauge cores keep D/d ≤ 3 as well (Steinway D). Keys below A0 follow the same Z line and the same σ curve, extended below m = 1. Weights are a convention of this calculator. D = √((d<sub>eff</sub>² − 0.11 d²)/0.89) (copper) is the theoretical outer diameter that realizes the smooth design Z. The wrap wire is not designed; the string maker finalises core and wrap. Core B% (Röslau) is shown for reference only; D/d above 5 is flagged “check”. Gap notes keep their own rule (Röslau / Paulello XM). Neighbouring cores of one N differ by one gauge step at most (0.025 mm; 0.05 mm above 1.25 mm), in the bass and in the gap; the step is free where N changes and across the BTB.<br>
+  <b>Balance diagnostic Λ.</b> Λ = (1200/ln 4)·[⟨ln Z⟩<sub>1..m<sub>Bt</sub></sub> − ⟨ln Z⟩<sub>m<sub>Bt</sub>+1..88</sub>] ¢: the ratio of the geometric means of Z on the two sides of the bridge break (gap notes count as treble). It is free of K<sub>Z</sub>, 3<sup>½−α</sup> and the pitch standard, needs no reference instrument, and one note's error moves it by at most ε/min(m<sub>Bt</sub>, 88 − m<sub>Bt</sub>). For a log-linear profile Λ = 44·s̄ whatever m<sub>Bt</sub> is (the two centroids are always 44 notes apart); a BTB jump J adds to it in full, so shortening J with Z<sub>1</sub> held lowers Λ by about half the shortening. α enters only through N (dΛ/dα = C·(⟨ln N⟩<sub>bass</sub> − ⟨ln N⟩<sub>treble</sub>), about −20 ¢ for Δα = 0.035). Eighteen measured grands: Λ<sup>now</sup> 944 ± 90 ¢ (mean ± SD); the one-pass designs lie about 120 ¢ lower, i.e. the bass is made relatively quieter than built. <b>Unit and reading.</b> Λ is in Z-cents, the same scale as the other ¢ here (a Z ratio of 4 = 1200 ¢): Λ = 944 ¢ means the bass geometric-mean Z is 4<sup>944/1200</sup> ≈ 2.98 times the treble one, and 120 ¢ less multiplies that ratio by 4<sup>−120/1200</sup> ≈ 0.87. A larger Λ means a heavier bass relative to the treble, in string terms. A technician Z<sub>1</sub> offset of x ¢ moves Λ by about x/2. Read Λ as a comparison within one piano: the card gives Λ of the design (also on line 3 of the paper-style SVG), Λ of the current strings and their difference Δ; between pianos it is indicative only. <b>Limits:</b> Z is a string-side quantity; equal Λ does not mean equal radiated balance, since soundboard admittance differs from piano to piano. Λ is reported for diagnosis only and does not drive the design.<br>
+  <b>Light-tension pianos.</b> Q<sub>bass</sub> ≤ 1.10, graded Well &lt; 1.0323 / Moderate &lt; 1.0656 / Weak ≤ 1.10 (27.5 / 55 / 82.5 ¢ with C = 1200/ln 4: the 15 / 30 / 45 ¢ bands scaled so that Weak ends at 1.10). If Q<sub>bass</sub> &gt; 1.10 remains with T<sub>Bt</sub> at its floor, Z<sub>1</sub> is lowered until Q<sub>bass</sub> = 1.10, not below 3300 (the α-correction of 73.7 ¢ removed); if Q<sub>bass</sub> &gt; 1.10 still remains, T<sub>Bt</sub> (N=2) may go down to 142.84 lbf (Paper II Table III: N = 2, c = −140 ¢). Where the lp window is closed by ≥ 4 gauge steps at 136.1 lbf, the plain-trichord floor of that group drops to 125.53 lbf (Paper II Table III: N = 3, c = −210 ¢); if still closed by ≥ 4 steps, d<sub>floor</sub> is used and a PWT move is recommended.<br>
+  <b>Wire types and B%.</b> B% = T/F. Röslau F = 402·d<sup>1.713</sup> lbf (minimum load, round wire). Paulello F, also in lbf and on the <b>minimum</b> load: M 400.2·d<sup>1.840</sup>, XM 471.7·d<sup>1.741</sup>, 0 339.7·d<sup>1.701</sup>, 1 262.3·d<sup>1.565</sup>. These are values worked out for this calculator, not data of Paulello. The maker's table (September 2024) gives a practical load, 0.75 × nominal. For M the nominal strength is the middle of the range published by the manufacturer of the wire (Colonna Draht, Typ M; 28 of 29 diameters), so M is fitted to the minimum of that range, about 3 % lower. For XM, 0 and 1 no minimum is published: their nominal loads were smoothed in the same way as those of Röslau (a trend through the published loads, the smaller of the two at each diameter, then a trend through those values) and multiplied by 0.969, the ratio found for M. That these three have the same range as M is an <b>assumption</b>. Paper I used the nominal loads. The type is chosen after the design and never changes T, Z, d or D. Neighbouring notes of one kind (wound / plain) and one steel diameter share one type; the type may also change at the BTB and at a brace (entered in ①, or estimated from the jumps of L<sub>m</sub>/L<sub>m+1</sub> within 50 ± 4 and 70 ± 4 (the lowest one that reaches 0.6 of the largest), 5 ¢ or more on the Z scale) when the diameter stays the same, but never inside a wire pair. Each type has its own window, from the floor (39 %) to its ceiling; the position in it is q = (B% − c)/h, c = the middle, h = half the width (q = 0 middle, ±1 the limits). The choice minimises, over the whole keyboard, the sum of q² of every note, with a penalty outside the window (judged note by note), 0.5 for each change of type (free at the BTB, at the wound/plain change and at a brace), and 0.03 × (step − 7.5)² for a step over 7.5 points (three times that at the wound/plain change). Upward within one region (one-string bass, two-string bass, gap, plain wire) the strength 1 &lt; 0 &lt; Röslau &lt; M &lt; XM never falls back. <b>Plain wire, standard type</b> (Röslau; M in the Paulello-only mode). Three rules fix the note from which nothing weaker than the standard type is used; the lowest of them counts. (a) Between the two treble braces (entered, or estimated) no weaker type is used, so that B% there does not rise above that of the factory; XM is free. (b) Below the lower brace B% on the standard wire is compared by diameter group (geometric mean) with the first group above the brace: a group that reaches it, within 0.5 point, is included, downward until a group stays below. (c) Paulello 0 is not used in a diameter group where any note would pass 50 %. The groups under that note get 0 or 1. A group under the floor on the standard wire is left free. With no brace known or estimated only (c) is used. On the bass bridge XM is used only where the standard wire is over its ceiling. Elsewhere the change falls near 53–54 % (1→0), 52 % (0→Röslau) and 53 % (Röslau→XM) in plain wire, on the weaker type; in cores near 52, 50 and 51 %. <b>Limits.</b> Floor 39 %. Ceiling = 60 %·4<sup>−30/1200</sup>·r, with r = (C/402)<sup>1/8</sup> for a type weaker than Röslau and (C/402)<sup>(1/8)^(1/8)</sup> for a stronger one (C: M 400.2, 0 339.7, 1 262.3, XM 471.7): plain Röslau 57.96, M 57.92, 0 56.75, 1 54.94, XM 65.56 %; cores × 4<sup>Δ/1200</sup>, Δ = −50 ¢ unless changed in ⑥: 54.70, 54.67, 53.56, 51.86, 61.88 %. <b>Pair rule for the ceiling.</b> A note over the ceiling is accepted (marked *) when the geometric mean of B% over its pair is within it: for plain wire strung in loops the pair is the notes sharing one wire; for wound strings and single stringing it is either neighbour of the same diameter and type. The floor is judged note by note. Steps: A. Patin (PTA, August 2015), 10 % acceptable and 8 % nearly seamless, read as stress rates and taken here as 7.5 and 6 points of B%. The weights are a convention of this calculator. Confirm the diameters and types in stock with the supplier.<br>
+  <b>Inharmonicity I<sub>4</sub>.</b> Formula of D. Roberts (<i>The Calculating Technician</i>, 1990, ch. 6), d in mils, L in inches, T in lbf: I<sub>4</sub> = 1731·15·{S(1 + B/8) + [3B/(1 + B)]·(|a/L − √S|³ + |b/L − √S|³)} ¢, S = d⁴/(139430·L²·T), B = A(D²/d² − 1), A = 0.89 (copper) or 0.79 (iron), B = 0 for plain wire. The bare core ends a and b are not surveyed; both are set to 1/2 in (12.7 mm), as Roberts suggests for a design (ch. 9).<br>
+  <b>Choice.</b> Among candidates meeting Q, those with J<sub>Z</sub> within 5 ¢ of the least; of these, Q closest to 1 (ties → thicker).
+  <b>Grades</b> (Paper II, table of grade limits): Well / Moderate / Weak, and Out beyond the Weak limit, on cent scales. Q: Well &lt; 1.017, Moderate &lt; 1.035, Weak &lt; 1.053 (= 4<sup>15/1200</sup>, 4<sup>30/1200</sup>, 4<sup>45/1200</sup> rounded; design target: Moderate limit in each range, Weak limit across the break). Q<sub>bass</sub>: 27.5 / 55 / 82.5 ¢. J<sub>Z</sub>: Well &lt; 154, Moderate &lt; 263, Weak &lt; 450 ¢. Tension limits T<sub>N</sub>(c) = 160·(3/N)<sup>φα</sup>·4<sup>c/1200</sup> lbf, φ = α (exponent 0.119), c = −70 / −140 / −210 ¢ (Well / Moderate / Weak limits). Course exponent α = ln(184/160)/ln(3/2) = 0.345 (Wolfenden's 160 and 184 lbf for trichords and bichords).
+  Z<sub>Bt</sub><sup>max</sup> = 1428 − 0.96(m<sub>Bt</sub>−20)<sup>2</sup> is reported only.<br>
+  <b>Verification.</b> The one-pass procedure was first checked against a separate Python program: the gauges agreed on all 18 measured pianos, with one intended difference (the program rounded the current tensions to 0.1 lbf before forming Q). The rules for the lp zone, Z<sub>lp</sub><sup>ref</sup> and the gap rate were added after that check; with them the gauges still agree on 17 of the 18, and differ on the Bösendorfer 200 #40k (lp one step thinner). The results of the present version are reproduced by the scripts published with the calculator.<br>
+</div>
+<div class="note box" style="margin-top:8px" id="surveyErr"></div>
+<p class="sh">Feedback to the author</p>
+<div class="box note">
+  Reports of errors, suggestions and piano data are welcome; a fix or an answer cannot be promised. <b>This calculator sends nothing by itself.</b> Make the text below, read it, copy it, and paste it into the form<span id="fbNone"> (address: see the calculator's record, <a href="https://doi.org/10.5281/zenodo.25386244" target="_blank" rel="noopener">doi.org/10.5281/zenodo.25386244</a>)</span>. The text does not contain the instrument name typed in ①. Please leave out the owner's name.
+  <div id="supBox" style="display:none;margin-top:8px"><b>Free to use</b>, for professional work too, with every function. If it has helped you, a voluntary contribution to the author's research is welcome: <a id="supLink" target="_blank" rel="noopener">contribute</a>. It buys no function, support or priority.</div>
+  <div class="row" style="margin-top:8px"><button class="btn2" onclick="makeReport()">Make report text</button><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="repData"> include the measured strings (②)</label><a id="fbLink" class="btn2" style="display:none;text-decoration:none" target="_blank" rel="noopener">Open the form</a></div>
+  <div id="repOut" style="display:none;margin-top:8px"><textarea id="repText" spellcheck="false" style="min-height:150px"></textarea><div class="row" style="margin-top:6px"><button class="btn2" onclick="copyReport()">Copy</button><span id="repStat"></span></div></div>
+</div>
+</main>
+<script>
+/*CORE*/
+/*SURVEY*/
+/*WIRE*/
+const SAMPLES = /*SAMPLES*/;
+const SERR = /*SERR*/;
+/* braces of the samples: last note below each treble frame strut, factory / nominal values given by M. Kawamura; a sample not listed leaves the field blank */
+const SAMPLE_LOW = { 'Bösendorfer 225 #43k': '-3,1650,1.275,6.175,1,copper\n-2,1642,1.275,6.0,1,copper\n-1,1635,1.225,5.675,1,copper\n0,1626,1.225,5.575,1,copper',
+  'Bösendorfer 225 #42k': '-3,1761.1,1.35,5.990,1,copper\n-2,1750.5,1.3,5.720,1,copper\n-1,1738.7,1.3,5.467,1,copper\n0,1725.8,1.25,5.231,1,copper' };   /* keys below A0 of the 92-key samples */
+const SAMPLE_BRACES = { 'Steinway D HM': '53, 71', 'Steinway D NY': '53, 71', 'Steinway B': '51, 68', 'Bösendorfer 200 #40k': '48, 67', 'Yamaha G2E': '54, 71', 'Yamaha C7': '52, 70', 'Yamaha C7B': '52, 70', 'Feurich': '49, 68', 'Seiler 206': '52, 70', 'Schiller baby-grand 1930s (light tension, irregular)': '52, 71' };
+const VERSION = 'P2-calc v1.0 (Paper II, Version 1)';
+const FEEDBACK_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdcjy8mB6KRfb9BXObZVwaFRaP-0okTqQXs6AdeXmVYYwrAqg/viewform';   /* the author's form; the link is hidden while this is empty */
+const SUPPORT_URL = 'https://github.com/cathedrale-engloutie/p2-calc#support';   /* voluntary contribution; the line is hidden while this is empty */
+if (SUPPORT_URL) { document.getElementById('supLink').href = SUPPORT_URL; document.getElementById('supBox').style.display = 'block'; }
+document.getElementById('ver').textContent = VERSION;
+if (FEEDBACK_URL) { document.getElementById('fbLink').href = FEEDBACK_URL; document.getElementById('fbLink').style.display = 'inline-block'; document.getElementById('fbNone').style.display = 'none'; }
+const $ = id => document.getElementById(id);
+let MODE = 'full', LAST = null;
+for (const k of Object.keys(SAMPLES)) { const o = document.createElement('option'); o.value = k; o.textContent = k; $('sample').appendChild(o); }
+$('sample').onchange = () => {
+  const k = $('sample').value; if (!k) return; const s = SAMPLES[k];
+  setMode('full'); $('csv').value = SAMPLE_LOW[k] ? s.csv.replace(/^(.*\n)/, '$1' + SAMPLE_LOW[k] + '\n') : s.csv; $('name').value = k; $('a4now').value = '440'; $('a4').value = '440'; $('stringing').value = s.single ? 'single' : 'pair';
+  $('trip').value = s.triplets.map(t => t[0] + '-' + t[t.length - 1]).join(', '); $('eyes').value = ''; $('braces').value = SAMPLE_BRACES[k] || ''; $('sforce').value = ''; stale();
+};
+/* a newly loaded piano: hide the results of the previous one, so that an export cannot carry its data under the new name */
+function stale() { LAST = null; $('res').style.display = 'none'; $('csvBox').style.display = 'none'; $('svgBox').style.display = 'none'; $('bExp').disabled = true; $('bSvg').disabled = true; show(''); $('status').textContent = 'press ▶ Calculate'; }
+function setMode(m) {
+  MODE = m; $('tabFull').classList.toggle('on', m === 'full'); $('tabSimp').classList.toggle('on', m === 'simp');
+  $('simpFields').style.display = m === 'simp' ? 'grid' : 'none';
+  $('modeNote').innerHTML = m === 'full'
+    ? 'Every note 1–88 with its measured L, d, D, N. A piano with keys below A0: add them as m = 0, −1, −2 … (92 keys: down to −3; 97 keys: to −8).'
+    : 'Measure only: the bass ends and the notes on both sides of each N change (m, L, d, D); every gap wound note; in the treble m<sub>Tb</sub>, lp, both sides of each gauge change, both sides of each brace, both notes wherever the bridge pins of neighbouring notes are visibly out of line (pins are set apart there to keep the bridge cap from splitting, and L changes suddenly), and 88 (and 50 when no brace lies at or below 60). ' +
+      'L is rebuilt by interpolation in ln L (bass: one curve; treble: m<sub>Tb</sub>..first brace or 50 with degree ≤ 4, then per brace segment with degree ≤ 2; degree is lowered automatically when points are few). ' +
+      'D and d of the bass are rebuilt per N zone; plain d is constant from each change point upward. Your responsibility: see the error study below.';
+}
+setMode('full');
+function parseList(s) { return (s || '').split(/[,\s]+/).filter(Boolean).map(Number).filter(x => !isNaN(x)); }
+function parseTrip(s) { return (s || '').split(',').map(x => x.trim()).filter(Boolean).map(x => { const [a, b] = x.split('-').map(Number); const o = []; for (let m = a; m <= (b || a); m++) o.push(m); return o; }); }
+function parseCSV(text) {
+  const rows = []; let Ncur = null;
+  for (const line of text.replace(/\r/g, '').split('\n')) {
+    const t = line.trim(); if (!t || t.startsWith('#')) continue;
+    const f = t.split(/[,;\t]/).map(x => x.trim()); const m = parseInt(f[0]); if (isNaN(m)) continue;
+    const L = parseFloat(f[1]), d = parseFloat(f[2]), D = f[3] === undefined || f[3] === '' ? null : parseFloat(f[3]);
+    if (f[4] !== undefined && f[4] !== '') Ncur = parseInt(f[4]);
+    rows.push({ m, L, d, D: (D && !isNaN(D)) ? D : null, N: Ncur, wr: (f[5] || '').toLowerCase() || (D ? 'copper' : null), Ngiven: f[4] !== undefined && f[4] !== '' });
+  }
+  return rows;
+}
+function loadFile(inp) { const f = inp.files[0]; if (!f) return; const r = new FileReader(); r.onload = e => { const t = e.target.result; inp.value = ''; stale(); $('csv').value = t; if (isResult(t)) run(); }; r.readAsText(f); }
+function show(msg, cls) { $('msg').innerHTML = msg ? `<div class="${cls}">${msg}</div>` : ''; }
+const M_LOW = -8;   /* lowest key accepted: C0 (97 keys) */
+function checkFull(rows) {
+  const errs = [], warns = [], seen = new Set(rows.map(r => r.m));
+  const m0 = Math.min(1, ...rows.map(r => r.m));   /* below A0: every key from the lowest one up to 0 */
+  for (let m = m0; m <= 88; m++) if (!seen.has(m)) errs.push(`note ${m} missing`);
+  rows.forEach(r => {
+    if (!(r.L > 20 && r.L < 3000)) errs.push(`m${r.m}: L = ${r.L}`);
+    if (!(r.d > 0.3 && r.d < 3)) errs.push(`m${r.m}: d = ${r.d}`);
+    if (![1, 2, 3].includes(r.N)) errs.push(`m${r.m}: N = ${r.N}`);
+    if (r.D && r.D <= r.d) errs.push(`m${r.m}: D ≤ d`);
+  });
+  const R = {}; rows.forEach(r => R[r.m] = r);
+  for (let m = m0 + 1; m <= 88; m++) if (R[m] && R[m - 1]) {
+    const q = R[m].L / R[m - 1].L;
+    if (q > 1.02 && q < 1.15) warns.push(`L(${m})/L(${m - 1}) = ${q.toFixed(3)}: small rise — check the measurement`);
+    if (q < 0.85) warns.push(`L(${m})/L(${m - 1}) = ${q.toFixed(3)}: drop over 15 % — check the measurement`);
+  }
+  return { errs, warns };
+}
+function run() {
+  show(''); $('status').textContent = '';
+  try {
+    if (isResult($('csv').value)) { importResult($('csv').value); return; }
+    let rows = parseCSV($('csv').value), surveyNotes = []; const extra = rows.filter(r => r.m < M_LOW || r.m > 88).map(r => r.m); rows = rows.filter(r => r.m >= M_LOW && r.m <= 88);
+    if (MODE === 'simp') {
+      const bt = parseInt($('mbt').value); if (!bt) throw new Error('Simplified survey: enter m_Bt.');
+      const low = rows.filter(r => r.m < 1), P = rows.filter(r => r.m >= 1).sort((a, b) => a.m - b.m);   /* keys below A0 are taken as measured */
+      const N = {}; let cur = P[0].N; let j = 0;
+      for (let m = 1; m <= 88; m++) { while (j < P.length && P[j].m <= m) { if (P[j].N) cur = P[j].N; j++; } N[m] = cur; }
+      P.forEach(p => { p.N = N[p.m]; });
+      const lp = (P.find(p => p.m > bt && !p.D) || {}).m;
+      if (!lp) throw new Error('Simplified survey: no plain-wire note measured above m_Bt (lp).');
+      for (const need of [1, bt, bt + 1, lp, 88]) if (!P.some(p => p.m === need)) throw new Error(`Simplified survey: note ${need} must be measured.`);
+      const rb = P2S.rebuild(P, { bt, lp, braces: parseList($('braces').value), N, wr: $('wr').value, method: $('interp').value });
+      low.forEach(r => { if (!r.wr || r.wr === 'copper') r.wr = $('wr').value || r.wr; if (r.N == null) r.N = P[0].N; });
+      rows = low.concat(rb.rows.map(r => ({ ...r, D: r.D || null }))); surveyNotes = rb.notes;
+    }
+    const chk = checkFull(rows), brs = parseList($('braces').value).map(Math.round);
+    if (extra.length) chk.warns.push(`notes outside ${M_LOW}–88 (${extra.join(', ')}) are set aside`);
+    const brBad = brs.filter(b => b < 30 || b > 87); if (brBad.length) throw new Error(`Braces: ${brBad.join(', ')} — give the last note below each treble brace (30–87).`);
+    if (chk.errs.length) throw new Error('Input check:\n' + chk.errs.slice(0, 12).join('\n'));
+    const sf = $('sforce').value.trim();
+    const input = { rows, A4: +$('a4').value, A4now: +$('a4now').value, stretch: $('stretch').value === '1', single: $('stringing').value === 'single',
+      eyeSingles: parseList($('eyes').value), triplets: parseTrip($('trip').value), braces: brs, sForce: sf === '' || sf === 'auto' ? 'auto' : parseFloat(sf), z1Off: parseFloat($('z1off').value) || 0 };
+    const t0 = performance.now(); const out = P2.design(input); out.input = input; out.surveyNotes = surveyNotes; out.mode = MODE;
+    HSEL = null; LAST = out; BASE = out; GAP = null; render(out, chk.warns); $('gapWrap').style.display = 'none'; $('gapDetail').innerHTML = ''; $('bBack').style.display = 'none'; $('gapStatus').textContent = ''; $('gapIntro').innerHTML = gapIntroText(out);
+    $('status').textContent = `done in ${(performance.now() - t0).toFixed(0)} ms`; $('bExp').disabled = false; $('bSvg').disabled = false; gapBarSync(out, 'as built', 'built');
+  } catch (e) { show(String(e.message || e), 'err'); }
+}
+const f1 = x => x == null ? '—' : x.toFixed(1), f3 = x => x == null ? '—' : x.toFixed(3);
+const badge = g => `<span class="bg ${g}">${g}</span>`;
+let WARNS = [];
+function render(out, warns) {
+  WARNS = warns;
+  const s = out.result.summary, r = out.result.rows;
+  $('res').style.display = 'block';
+  const card = (k, v, sub) => `<div class="card"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${sub || ''}</div></div>`;
+  $('cards').innerHTML = [
+    card('m<sub>Bt</sub> / lp (PWT)', `${s.m_Bt} / ${s.lp}`, `gap ${s.gap} wound note${s.gap === 1 ? '' : 's'} · N<sub>Bt</sub> = ${s.N_Bt}` + (s.gap > 0 ? ` · gap ${f1(s.gap_rate)} ¢/note · gap T min ${f1(s.gap_T_min)} lbf ${tgB(s.gap_T_grade)} (T lp·lp+1 ${f1(s.lp_T_gm)})` : '') + (s.pins && s.pins.level !== 'same' ? ' · ' + pinText(s, true) : '')),
+    card('T<sub>Bt</sub>', f1(s.T_Bt) + ' lbf', s.binding),
+    card('J<sub>Z</sub> (new)', f1(s.J_Z) + ' ¢ ' + badge(s.J_Z_grade), `current ${f1(s.J_Z_act)} ¢ ${badge(s.J_Z_act_grade)} · floor ${f1(s.J_Z_floor)}` + (s.J_Z_direct != null ? ` · to Z<sub>lp</sub><sup>ref</sup>; actual Bt→lp ${f1(s.J_Z_direct)} ¢` : ' · Bt → lowest gap note')),
+    card('s<sup>lp3</sup> (lp..lp+2 trend)', f1(s.s_lp3) + ' ¢/note ' + (s.s_lp3_ok ? 'ok' : '<span class="bOver">over</span>'), `bound |s<sup>${s.gap > 0 ? 'gap' : 'bass'}</sup>| ${f1(s.s_lp3_bound)}` + (s.s_lpz != null ? ` · lp-zone line ${f1(s.s_lpz)} ¢/note to m${s.lpz_end}` : ' · no lp-zone line') + (s.lpz_flag ? ` · <b style="color:#e09050">${s.lpz_flag}</b>` : '')),
+    card('J<sub>T</sub>', s.J_T.toFixed(3), 'cap 1.6175'),
+    card('Q (max of tenor / end / total)', s.Q_max.toFixed(3) + ' ' + badge(s.Q_grade), s.note || (s.Q_pass ? 'limits met' : 'limits not met')),
+    card('Q<sub>BTB</sub>', s.Q_BTB.toFixed(3) + ' ' + badge(s.Q_BTB_grade), 'limit 1.053'),
+    card('pitch now → after', `${s.A4now} → ${s.A4} Hz`, s.pitch_load === 1 ? 'no change of pitch' : `load ×${s.pitch_load.toFixed(4)} from pitch alone (${((s.pitch_load - 1) * 100).toFixed(1)} %), included in Q`),
+    card('Q<sub>bass</sub> (bands 27.5 / 55 / 82.5 ¢)', s.Q_bass.toFixed(3) + ' ' + badge(s.Q_bass_grade), (s.z1_offset ? `<b style="color:#e09050">Z<sub>1</sub> ${f1(s.Z_1)} = rule ${f1(s.Z_1_rule)} ${s.z1_offset > 0 ? '+' : ''}${s.z1_offset} ¢ (technician)</b> · rule's Q<sub>bass</sub> ${s.Q_bass_rule.toFixed(3)}, T<sub>1</sub> ${f1(s.T_1_rule)} → ${f1(out.result.rows[0].T_new)} lbf` : '') + (s.z1_offset ? '' : `Z<sub>1</sub> ${f1(s.Z_1)}`) + (s.z1_offset ? '' : s.Z_1 < 3300 - 1e-6 ? ` (below 3300; floor geomean(3300, Z<sub>1</sub><sup>act</sup> ${f1(s.Z_1_act)}) = ${f1(s.Z_1_floor2)})` : s.Z_1 < 3593 ? ' (lowered; floor 3300)' : '')),
+    card('Q tenor / end / total', `${s.Q_tenor.toFixed(3)} / ${s.Q_end.toFixed(3)}`, `total ${s.Q_total.toFixed(3)} · overall grade = worst of Q and Q<sub>bass</sub>`),
+    card('Λ balance (bass vs treble)', `${f1(s.Lambda_des)} ¢`, `${s.z1_offset ? `rule ${f1(s.Lambda_rule)} ¢ · ` : ''}now ${f1(s.Lambda_act)} ¢ · Δ ${s.dLambda >= 0 ? '+' : ''}${f1(s.dLambda)} ¢ · ±${Math.abs(s.dLambda_dalpha * 0.035).toFixed(0)} ¢ for α ± 0.035 · diagnostic only (see note)`),
+    card('T<sub>p</sub><sup>min</sup>', f1(s.T_p_min) + ' lbf', 'at m = ' + s.m_T_p_min),
+    card('Z<sub>Bt</sub>', f1(s.Z_Bt), `Z<sub>Bt</sub><sup>max</sup> ${f1(s.Z_Bt_max)}` + (s.Z_Bt_over_max_c > 0 ? ` · over by ${f1(s.Z_Bt_over_max_c)} ¢ (reported)` : ' · within')),
+    card('trunk slopes s / s<sub>lo</sub>', f1(s.s_trunk) + ' / ' + f1(s.s_lo) + ' ¢/note', (s.s_force != null ? 'single trend · ' : '') + s.s_rule),
+    card('lp-group gauge', f3(out.result.d0) + ' mm', `L jumps ${s.braces}`),
+    card('gauge-step violations', s.viol_steps.length ? s.viol_steps.length : 'none', s.viol_steps.join('; ')),
+  ].join('');
+  const nb = [];
+  if (out.mode === 'simp') nb.push('<b>Simplified survey:</b> ' + out.surveyNotes.join(' · '));
+  if (s.s_search.length) nb.push('<b>Q search (§5):</b> ' + s.s_search.map(x => `${x[0] === 'relax' ? 'relaxed' : 'single'} s ${x[1].toFixed(1)} → Q ${x[2].toFixed(4)}`).join(', '));
+  if (/PWT move recommended/.test(s.trunk_notes || '')) nb.push('<b style="color:#e09050">PWT move recommended:</b> at the lp the plain-wire window stays closed by ≥ 4 gauge steps even with the relaxed floor; consider making that note a wound treble-bridge string.');
+  if (/floor relaxed/.test(s.trunk_notes || '')) nb.push('<b>Relaxed floor:</b> the lp window was closed at 136.1 lbf; T<sub>Tb</sub><sup>relax</sup> = 125.53 lbf was used for that group.');
+  if (/revision required/.test(s.lpz_flag || '')) nb.push('<b style="color:#e09050">lp zone:</b> the lp..lp+2 target line is steeper than its bound (' + s.lpz_flag + '); a gap or a PWT move should be examined (see the gap study).');
+  if (s.s_lp3_ok === false) nb.push(`<b style="color:#e09050">s<sup>lp3</sup> over:</b> the lp..lp+2 ln Z trend ${f1(s.s_lp3)} ¢/note exceeds |s<sup>${s.gap > 0 ? 'gap' : 'bass'}</sup>| = ${f1(s.s_lp3_bound)} (slope order |s<sup>bass</sup>| ≥ |s<sup>gap</sup>| ≥ |s<sup>lp3</sup>|).`);
+  if (out.gapLabel) nb.unshift('<b>Shown:</b> ' + out.gapLabel + (out.gapReason && /proposed/.test(out.gapLabel) ? ' — ' + out.gapReason : '') + (out.manual && out.manual.inPair ? ' — <span class="bUnder">the new lp splits an as-built pair</span> (the rest of that group is strung as a single)' : ''));
+  if (s.pins && s.pins.level !== 'same') nb.push(pinText(s, false));
+  if (s.bass_Dd_over && s.bass_Dd_over.length) nb.push(`<b style="color:#e09050">Bass D/d:</b> above 5 at m${s.bass_Dd_over.join(', ')} (max ${s.bass_Dd_max.toFixed(2)}); check the core with the string maker.`);
+  if (out.result.ext && out.result.ext.length) nb.push(`<b>Keys below A0:</b> m${out.result.ext[0].m} to 0 are designed on the same bass Z line and core curve, extended below m = 1. Z<sub>1</sub> and d<sub>1</sub> stay at A0. These keys count in Q<sub>bass</sub> and Q<sub>total</sub>, not in Λ (always 1–88). The stretch curve is extrapolated there.`);
+  if (s.bass_Dd_max > 3 && s.bass_Dd_max <= 3.5) nb.push(`<b>Single or double winding:</b> D/d is ${s.bass_Dd_max.toFixed(2)} at most (m${out.result.rows.filter(r => r.bass_core && r.Dd > 3).map(r => r.m).join(', ')}), just over 3, the usual limit for single winding (3.3–3.5 also in use). Leave the choice to the string maker.`);
+  if (s.bass_single && s.bass_single.length) nb.push(`<b>Bass cores used for one note only:</b> m${s.bass_single.join(', ')}. Two or more notes share a core where the design allows it. Gauge steps needed per note: ${s.bass_groups.map(g => `N=${g.N} (m${g.a}–${g.b}) ${g.x.toFixed(2)}`).join(', ')}; above 0.5 not every core can be shared, at 1 none can.`);
+  if (s.bass_step_over && s.bass_step_over.length) nb.push(`<b style="color:#e09050">Bass cores:</b> more than one gauge step below m${s.bass_step_over.join(', ')} within one N; check with the string maker.`);
+  if (s.trunk_notes) nb.push('<b>Trunk:</b> ' + s.trunk_notes);
+  { const ct = P2W.cuts(out), p = b => `m${b}|${b + 1}`; nb.push(`<b>Braces</b> ${s.brace_src === 'entered' ? 'as entered' : s.brace_src === 'estimated' ? 'estimated from L (reference only)' : 'not estimated (no jump of L of 5 ¢ or more within 50 ± 4 or 70 ± 4); no extra place for a change of wire type'}${s.brace_src === 'none clear' ? '' : ': ' + s.brace_list.slice().sort((a, b) => a - b).map(p).join(', ')}` + (ct.inPair.length ? ` · <span class="bUnder">${ct.inPair.map(p).join(', ')} lies inside a wire pair as inferred</span>, so the wire type cannot change there; check the place and the eye singles in ①` : '')); }
+  if (warns.length) nb.push('<b>Input warnings:</b> ' + warns.join(' · '));
+  $('notesBox').innerHTML = nb.join('<br>');
+  $('csvBox').style.display = 'none';   /* an exported text belongs to the design it was made from */
+  drawChart(out); drawWire(out);
+  const head = '<tr><th class="l">m</th><th>N</th><th>L</th><th>d now</th><th>D now</th><th title="Röslau-basis guide: B% = T / (402·d^1.713); plain wire on d, wound strings on the core d. Floor 39 %; ceiling 57.96 % (plain) / B%upper_core (wound, 54.7 % at −50 ¢)">B% now (Rö)</th><th>T now</th><th>Z now</th><th>d trunk</th><th>d new</th><th>wire</th><th title="B% of the new string on its own wire type; floor 39 %, ceiling by wire type and by plain / core">B% new</th><th>T new</th><th>Z new</th><th>Δ ¢</th><th title="4th-partial inharmonicity, cents, steel only: now → new">I4 now → new</th><th class="l">source</th></tr>';
+  $('tbl').innerHTML = head + allRows(out).map(x => {
+    const ch = x.d_new != null ? (x.d_new > x.d_act + 1e-9 ? 'up' : x.d_new < x.d_act - 1e-9 ? 'dn' : '') : '';
+    const cls = x.m === s.m_Bt ? 'bt' : (x.m > s.m_Bt && x.m < s.lp ? 'gap' : '');
+    return `<tr class="${cls}"><td class="l">${x.m}</td><td>${x.N}</td><td>${x.L.toFixed(0)}</td><td>${f3(x.d_act)}</td><td>${x.D_act ? x.D_act.toFixed(3) : ''}</td>${coreNowCell(x)}<td>${f1(x.T_act)}</td><td>${x.Z_act.toFixed(0)}</td>` +
+      `<td class="mu">${x.d_trunk != null ? f3(x.d_trunk) : ''}</td><td class="${ch}">${x.d_new != null ? f3(x.d_new) : x.d_core != null && x.bass_core ? `<span title="bass core (Paper I supplement rule): grid core d; D is the theoretical outer diameter for the design Z (copper). Core B% ${(x.core_B * 100).toFixed(1)} (Röslau, reference only). D/d ${x.Dd.toFixed(2)}${x.Dd > 5 ? ' — check: above 5 (double-wound guide)' : ''}">core ${f3(x.d_core)} / D ${x.D_new.toFixed(2)}${x.Dd > 5 ? ' <span class="bOver">D/d ${x.Dd.toFixed(1)}</span>' : ''}</span>` : x.d_core != null ? `<span title="gap wound: core ${x.core_grade}, B% ${(x.core_B * 100).toFixed(1)}, wrap d_w ${x.dw.toFixed(3)} mm${x.core_book ? '' : ' — NOT RECOMMENDED: outside the recommended limits (only within the limits of real strings)'}">core ${f3(x.d_core)} / D ${x.D_new.toFixed(2)}${x.core_book ? '' : ' <span class="nrec">not rec.</span>'}</span>` : ''}</td>${wireCells(x)}<td>${f1(x.T_new)}</td><td>${x.Z_new.toFixed(0)}</td>` +
+      `<td>${(1200 / Math.log(4) * Math.log(x.Z_new / x.Z_act)).toFixed(0)}</td><td class="mu">${i4Text(x.m)}</td><td class="l mu">${x.source}</td></tr>`;
+  }).join('');
+  $('log').textContent = out.result.log.join('\n') || '(no adjustments)';
+}
+/* load of the current strings on the Paper II Röslau basis: B% = T_now / (402·d^1.713), plain wire on d, wound strings on the core d */
+function coreNow(x) { if (!x.d_act) return null; return x.T_act / (402 * Math.pow(x.d_act, 1.713)); }
+function bNowLim(x) { return { lo: P2W.LO, up: P2W.upper('Rö', !!x.D_act, parseFloat($('coreDc').value)), kind: x.D_act ? 'core' : 'plain' }; }   /* core ceiling follows the core B%^upper offset field (default −50 ¢) */
+function wireCells(x) {
+  const w = WA.by[x.m], b = w.Bo, p = (b * 100).toFixed(0), t = `new B% ${(b * 100).toFixed(1)} on ${P2W.NAME[w.type]} (Röslau basis ${(w.Bro * 100).toFixed(1)}); floor 39 %, ceiling ${(w.uo * 100).toFixed(1)} % (${P2W.NAME[w.type]}, ${w.wound ? 'core' : 'plain'})`;
+  return `<td title="${P2W.NAME[w.type]}">${WSHORT[w.type]}</td><td title="${t}">` + (b < P2W.LO - 1e-9 ? `<span class="bUnder">${p} under</span>` : w.xo === 2 ? `<span class="bOver">${p} over</span>` : w.xo === 1 ? `<span title="over alone; accepted: the geometric mean with its pair is within the ceiling">${p}*</span>` : p) + '</td>';
+}
+const fI = v => v < 10 ? v.toFixed(2) : v.toFixed(0);
+function i4Text(m) { const w = WA.by[m]; return `${fI(w.In)} → ${fI(w.Io)}`; }
+function wireChanged() { if (LAST) { render(LAST, WARNS); if ($('svgBox').style.display === 'block') exportSVG(); } }
+function bNowFlag(x) { const b = coreNow(x); if (b == null) return ''; const l = bNowLim(x); return b < l.lo - 1e-9 ? 'under' : WA.by[x.m].xn === 2 ? 'over' : WA.by[x.m].xn === 1 ? 'pair-ok' : ''; }
+function coreNowCell(x) {
+  const b = coreNow(x); if (b == null) return '<td></td>';
+  const l = bNowLim(x), f = bNowFlag(x), p = (b * 100).toFixed(0), q = (b * 100).toFixed(1);
+  const tip = `current ${l.kind} B% ${q} (Röslau-basis guide); ${l.kind} range ${(100 * l.lo).toFixed(0)}–${(100 * l.up).toFixed(1)} %`;
+  if (f === 'under') return `<td><span class="bUnder" title="${tip}: under the floor">${p} under</span></td>`;
+  if (f === 'pair-ok') return `<td title="${tip}: over alone; accepted: the geometric mean with its pair is within the ceiling">${p}*</td>`;
+  if (f === 'over') return `<td><span class="bOver" title="${tip}: over the ceiling">${p} over</span></td>`;
+  return `<td title="${tip}">${p}</td>`;
+}
+function drawChart(out) {
+  const r = allRows(out), m0 = r[0].m, s = out.result.summary, W = 980, H = 360, PL = 56, PR = 14, PT = 14, PB = 34;
+  const zs = r.flatMap(x => [x.Z_act, x.Z_new]); const lo = Math.log(Math.min(...zs) * 0.93), hi = Math.log(Math.max(...zs) * 1.07);
+  const X = m => PL + (m - m0) / (88 - m0) * (W - PL - PR), Y = z => PT + (1 - (Math.log(z) - lo) / (hi - lo)) * (H - PT - PB);
+  let g = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Z profile, current and new">`;
+  const ticks = []; for (let p = Math.floor(Math.log10(Math.exp(lo))); p <= Math.ceil(Math.log10(Math.exp(hi))); p++) for (const k of [1, 1.5, 2, 3, 5, 7]) { const v = k * 10 ** p; if (Math.log(v) >= lo && Math.log(v) <= hi) ticks.push(v); }
+  ticks.forEach(v => { g += `<line x1="${PL}" x2="${W - PR}" y1="${Y(v)}" y2="${Y(v)}" stroke="#262626"/><text x="${PL - 6}" y="${Y(v) + 3}" fill="#8a8174" font-size="10" text-anchor="end">${v >= 1000 ? v / 1000 + 'k' : v}</text>`; });
+  for (let m = 10; m <= 88; m += 10) g += `<line x1="${X(m)}" x2="${X(m)}" y1="${PT}" y2="${H - PB}" stroke="#222"/><text x="${X(m)}" y="${H - PB + 14}" fill="#8a8174" font-size="10" text-anchor="middle">${m}</text>`;
+  g += `<rect x="${X(s.m_Bt + 0.5)}" y="${PT}" width="${Math.max(0, X(s.lp - 0.5) - X(s.m_Bt + 0.5))}" height="${H - PT - PB}" fill="rgba(90,184,200,.07)"/>`;
+  g += `<line x1="${X(s.m_Bt + 0.5)}" x2="${X(s.m_Bt + 0.5)}" y1="${PT}" y2="${H - PB}" stroke="#7a5018" stroke-dasharray="3,3"/>`;
+  const path = (key, from, to) => r.filter(x => x.m >= from && x.m <= to).map((x, i) => (i ? 'L' : 'M') + X(x.m).toFixed(1) + ',' + Y(x[key]).toFixed(1)).join('');
+  g += `<path d="${path('Z_act', m0, s.m_Bt)}" stroke="#8a8174" stroke-width="2" fill="none"/><path d="${path('Z_act', s.m_Bt + 1, 88)}" stroke="#8a8174" stroke-width="2" fill="none"/>`;
+  g += `<path d="${path('Z_new', m0, s.m_Bt)}" stroke="#e6b86a" stroke-width="2" fill="none"/><path d="${path('Z_new', s.m_Bt + 1, 88)}" stroke="#e6b86a" stroke-width="2" fill="none"/>`;
+  r.filter(x => x.m > s.m_Bt).forEach(x => { g += `<circle cx="${X(x.m)}" cy="${Y(x.Z_new)}" r="2.2" fill="#e6b86a"><title>m ${x.m}: Z new ${x.Z_new.toFixed(0)}, now ${x.Z_act.toFixed(0)}${x.d_new != null ? ', d ' + x.d_new.toFixed(3) : ''}</title></circle>`; });
+  g += `<text x="${X(s.m_Bt + 0.5) + 4}" y="${PT + 10}" fill="#c8913a" font-size="10">BTB  J_Z ${s.J_Z.toFixed(1)} ¢ (now ${s.J_Z_act.toFixed(1)})</text>`;
+  g += `<text x="${(PL + W - PR) / 2}" y="${H - 4}" fill="#8a8174" font-size="10.5" text-anchor="middle">note number m</text>`;
+  g += `<text transform="translate(13,${(PT + H - PB) / 2}) rotate(-90)" fill="#8a8174" font-size="10.5" text-anchor="middle">Z (α = 0.345, N=3-preserving)</text></svg>`;
+  $('chart').innerHTML = g;
+  $('legend').innerHTML = '<span style="color:#e6b86a">━</span> new design &nbsp; <span style="color:#8a8174">━</span> current strings &nbsp; <span style="color:#5ab8c8">▒</span> gap (wound treble-bridge notes) &nbsp; hover a point for values';
+}
+
+/* SVG in the style of the figures of the paper: white ground, Z_act as × markers, Z_new as a line, log Z 450–5000 */
+function buildSVG(out) {
+  const s = out.result.summary, r = allRows(out), m0 = r[0].m, nm = ($('name').value || 'unnamed');
+  const BLUE = '#257de0', ORANGE = '#f47230', AQUA = '#00b894', INK = '#191919', INK2 = '#666666', GRID = '#e6e6e6';
+  const W = 760, H = 520, PL = 70, PR = 20, PT = 92, PB = 52;
+  const zmin = Math.min(450, Math.min(...r.map(x => Math.min(x.Z_act, x.Z_new))) * 0.95), zmax = Math.max(5000, Math.max(...r.map(x => Math.max(x.Z_act, x.Z_new))) * 1.05);
+  const lo = Math.log(zmin), hi = Math.log(zmax);
+  const X = m => PL + (m - m0) / (88 - m0) * (W - PL - PR), Y = z => PT + (1 - (Math.log(z) - lo) / (hi - lo)) * (H - PT - PB);
+  const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const f0 = x => x.toFixed(0), f1v = x => x.toFixed(1);
+  let g = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">`;
+  g += `<rect width="${W}" height="${H}" fill="#ffffff"/>`;
+  const t1 = `${nm}  Bt ${s.m_Bt}/lp ${s.lp}  J_Z ${f0(s.J_Z)}¢  J̄ ${f0(s.J_bar)}¢  T_Bt ${f1v(s.T_Bt)}  T_p^min ${f1v(s.T_p_min)}@m${s.m_T_p_min}  Q ${s.Q_max.toFixed(3)}`;
+  const t2 = `(act J_Z ${f0(s.J_Z_act)} / J̄ ${f0(s.J_bar_act)};  floor ${f0(s.J_Z_floor)};  ${s.binding.replace('floor J_Z = J_Z^floor', 'J_Z^floor').replace('floor T_Bt^floor', 'T_Bt^floor')};  Q_BTB ${s.Q_BTB.toFixed(3)} ${s.Q_BTB_grade})`;
+  const t3 = `${out.gapLabel ? out.gapLabel + ';  ' : ''}A4 ${s.A4now}→${s.A4} Hz;  s ${f1v(s.s_trunk)} / s_lo ${f1v(s.s_lo)} ¢/note (${s.s_rule});  Z_1 ${f0(s.Z_1)}${s.z1_offset ? ` (rule ${s.z1_offset > 0 ? '+' : ''}${s.z1_offset}¢)` : ''}, Λ ${f0(s.Lambda_des)}, Q_bass ${s.Q_bass.toFixed(3)} ${s.Q_bass_grade};  ${VERSION.split(' (')[0]}`;
+  const fit = (t, b) => Math.min(b, Math.floor(10 * 680 / (t.length * 0.52)) / 10);   /* shrink a title line that would run past the plot */
+  g += `<text x="${PL}" y="22" font-size="${fit(t1, 12)}" fill="${INK}">${esc(t1)}</text><text x="${PL}" y="40" font-size="${fit(t2, 11)}" fill="${INK}">${esc(t2)}</text><text x="${PL}" y="57" font-size="${fit(t3, 10)}" fill="${INK2}">${esc(t3)}</text>`;
+  /* legend */
+  g += `<g font-size="11" fill="${INK}"><text x="${PL + 22}" y="78">Z^act (as installed, A4 ${s.A4now})</text><path d="M${PL + 4},74 l6,6 m0,-6 l-6,6" stroke="${AQUA}" stroke-width="1.4"/>`;
+  g += `<line x1="${PL + 270}" x2="${PL + 292}" y1="74" y2="74" stroke="${ORANGE}" stroke-width="2"/><text x="${PL + 298}" y="78">one-pass design (A4 ${s.A4})</text></g>`;
+  /* grid + ticks */
+  for (let p = Math.floor(Math.log10(zmin)); p <= Math.ceil(Math.log10(zmax)); p++) for (const k of [1, 2, 3, 5]) {
+    const v = k * 10 ** p; if (v < zmin || v > zmax) continue;
+    g += `<line x1="${PL}" x2="${W - PR}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="${GRID}" stroke-width="0.8"/><text x="${PL - 6}" y="${(Y(v) + 4).toFixed(1)}" font-size="10" fill="${INK2}" text-anchor="end">${v}</text>`;
+  }
+  for (let m = 10; m <= 80; m += 10) g += `<line x1="${X(m)}" x2="${X(m)}" y1="${PT}" y2="${H - PB}" stroke="${GRID}" stroke-width="0.8"/><text x="${X(m)}" y="${H - PB + 15}" font-size="10" fill="${INK2}" text-anchor="middle">${m}</text>`;
+  g += `<path d="M${PL},${PT} V${H - PB} H${W - PR}" stroke="#bdbdbd" fill="none"/>`;
+  g += `<line x1="${X(s.m_Bt + 0.5)}" x2="${X(s.m_Bt + 0.5)}" y1="${PT}" y2="${H - PB}" stroke="${INK2}" stroke-width="0.8" stroke-dasharray="4,3"/>`;
+  if (s.lp > s.m_Bt + 1) g += `<line x1="${X(s.lp - 0.5)}" x2="${X(s.lp - 0.5)}" y1="${PT}" y2="${H - PB}" stroke="${INK2}" stroke-width="0.8" stroke-dasharray="1,2"/>`;
+  r.forEach(x => { const cx = X(x.m), cy = Y(x.Z_act); g += `<path d="M${(cx - 3).toFixed(1)},${(cy - 3).toFixed(1)} l6,6 m0,-6 l-6,6" stroke="${AQUA}" stroke-width="1.2"/>`; });
+  g += `<path d="${r.map((x, i) => (i ? 'L' : 'M') + X(x.m).toFixed(1) + ',' + Y(x.Z_new).toFixed(1)).join('')}" stroke="${ORANGE}" stroke-width="1.6" fill="none"/>`;
+  g += `<text x="${(PL + W - PR) / 2}" y="${H - 14}" font-size="11" fill="${INK2}" text-anchor="middle">note m (1 = A0, 88 = C8)</text>`;
+  g += `<text transform="translate(18,${(PT + H - PB) / 2}) rotate(-90)" font-size="11" fill="${INK2}" text-anchor="middle">Z (Roberts units, log)</text></svg>`;
+  return g;
+}
+/*CHARTS*/
+/*IO*/
+let SVGTXT = '';
+function exportSVG() { if (!LAST) return; SVGTXT = buildAnySVG(LAST); $('svgPrev').innerHTML = SVGTXT; $('svgBox').style.display = 'block'; $('svgBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+function copySVG() { try { navigator.clipboard.writeText(SVGTXT).then(() => { $('status').textContent = 'SVG copied — save the text as a .svg file'; }, () => { $('status').textContent = 'copy refused'; }); } catch (e) { $('status').textContent = 'copy refused'; } }
+/* file saving: artifact viewer → downloads capability; opened as a local file → plain link */
+let DL = null; try { if (window.claude && claude.use) claude.use('downloads').then(d => { DL = d; }).catch(() => {}); } catch (e) {}
+async function saveFile(filename, data, mime) {
+  if (DL) {
+    try { await DL.save({ filename, data }); $('status').textContent = `${filename} saved`; }
+    catch (e) { $('status').textContent = e && e.code === 'declined' ? 'save declined' : `save not available here (${e && e.code || e}) — use Copy`; }
+    return;
+  }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: mime })); a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+}
+const fsafe = t => (t || 'unnamed').replace(/[äöüÄÖÜß]/g, c => ({ ä: 'ae', ö: 'oe', ü: 'ue', Ä: 'Ae', Ö: 'Oe', Ü: 'Ue', ß: 'ss' }[c])).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w.-]+/g, '_');
+const fname = ext => `p2_onepass_${fsafe($('name').value)}.${ext}`;
+function dlSVG() { SVGTXT = buildAnySVG(LAST); saveFile(fname('svg'), SVGTXT, 'image/svg+xml'); }
+function dlCSV() { exportCSV(); saveFile(fname('csv'), $('outcsv').value, 'text/csv'); }
+
+
+/* ---------- gap study UI ---------- */
+let GAP = null, BASE = null;
+const METH = { '1': 'M1 re-optimized plain', '1s': 'M1s re-optimized, gentler gap', '1f': 'M1f + floor (lp ≥ no-gap)', '2': 'M2 plain kept', '2s': 'M2s plain kept, gentler gap' };
+function gapIntroText(out) {
+  const s = out.result.summary;
+  if (s.gap > 0) return `This piano already has ${s.gap} wound treble-bridge note(s); their Z rises by |s<sup>bass</sup>| per note from Z<sub>lp</sub><sup>ref</sup> (${s.gap_rate ? s.gap_rate.toFixed(1) : '—'} ¢). The gap study sets this factory gap aside and starts from gap 0, as for a piano without one (factory notes re-designed as plain, factory N kept); every n from 2 to the factory n is a candidate (plain notes left inside the factory gap are grouped freely), and so is the next as-built group boundary above it; above the factory gap the as-built grouping is kept, and the row marked <b>factory n</b> is the factory layout re-designed by the same rules. Gap T of this design: ${s.gap_T_min.toFixed(1)} lbf (min), T lp·lp+1 = ${s.lp_T_gm.toFixed(1)} lbf → ${{ ok: 'ok', allowed: 'allowed', nrec: 'not rec.' }[s.gap_T_grade]}.`;
+  return 'Adds n wound bichords above m<sub>Bt</sub> (n at group boundaries; minimum 2, or 3 when lp is a single and lp+1 a pair) and compares five methods (M1, M1s, M1f, M2, M2s). Gap Z rises by |s<sup>bass</sup>| per note from the lp-side reference Z<sub>lp</sub><sup>ref</sup> of the new lp (M1s / M2s, only when J<sub>Z</sub> sits at J<sub>Z</sub><sup>floor</sup>: the rate |s<sup>lp</sup>| ≤ r ≤ |s<sup>bass</sup>| with the least T<sub>Bt</sub>, then the least J<sub>Z</sub>, which relieves T<sub>Bt</sub> and Z<sub>1</sub>; |s<sup>lp</sup>| = |s<sup>treble-min</sup>|, the steepest smooth treble slope. When several n land on the same point, the smallest n is preferred). ' +
+    'Target piano: the gap-0 design has J<sub>Z</sub> ≥ 154 and J<sub>Z</sub> &gt; J<sub>Z</sub><sup>floor</sup> + 2|s<sup>bass</sup>| (the achieved J<sub>Z</sub>, the same yardstick as the gap variants; gap 0 is the first candidate of the least-gap rule). J<sub>Z</sub><sup>start</sup> (which adds back the lowering of T<sub>Bt</sub>, ρ = 0.9) is shown for reference only. <b>Least-gap rule</b> (the “Proposed” button in ③): among acceptable variants (Q met, cores ok, gap tension ok / allowed, s<sup>lp3</sup> within its bound) the smallest n with J<sub>Z</sub> ≤ J<sub>Z</sub><sup>floor</sup> + 2|s<sup>bass</sup>|; the chosen row is marked in the table. ' +
+    'Gap tension: gap Z is never raised note by note (it is a treble note: the treble Z stays smooth). “ok” = every gap note ≥ T<sub>Bt</sub><sup>floor</sup> (154.9 lbf, N = 2); <span class="bUnder">allowed</span> = ≥ the extended floor 142.8 lbf and the plain tension at the new lp, geomean(T<sub>lp</sub>, T<sub>lp+1</sub>) ≥ 141.7 lbf (= (W+M)/2); otherwise <span class="nrec">not rec.</span> A low gap tension comes from a low T<sub>lp</sub>: T<sub>gap</sub> ≈ T<sub>lp</sub>·(3/2)<sup>α</sup>·(L<sub>m</sub>/L<sub>lp</sub>)·2<sup>−k/60</sup>. ' +
+    'Makeability: a core d on the 1/40 grid with wrap d<sub>w</sub> = (D−d)/1.9 ≥ 0.205 mm and core B% (Röslau) 39–66 % (limits of strings in the 19 measured pianos). “ok” = also within the recommended limits: d<sub>w</sub> ≥ 0.235 mm (to three decimals) and core B% ≤ B%<sup>upper</sup><sub>core</sub> = plain-trichord B%<sup>upper</sup> (57.96 %) × 4<sup>Δ/1200</sup>, Δ = −50 ¢ by default (54.7 %); otherwise <span class="nrec">not rec.</span> (not recommended: only within the limits of real strings, not an acceptable design result). Current strings, column B% now (Rö) (Röslau-basis guide; plain wire on d, wound strings on the core d): below 39 % is marked <span class="bUnder">under</span>; above the ceiling (Röslau: plain 57.96 %, core B%<sup>upper</sup><sub>core</sub>, 54.7 % at −50 ¢) is marked <span class="bOver">over</span>. A low value may come from the bridge design and is a reason to re-examine, not an error in itself. Output is copper wrap only (iron wrap wire is not available for restringing; iron is used only to read current strings, e.g. Steinway D NY). Core grades: Röslau and Paulello XM (core B%<sup>upper</sup> 54.7 % / 63.6 %; XM is used only where Röslau cannot meet the limits — confirm availability with the string maker).';
+}
+const tgB = g => g === 'ok' ? 'ok' : g === 'allowed' ? '<span class="bUnder" title="below 154.9 lbf but ≥ 142.8, with T lp·lp+1 ≥ 141.7">allowed</span>' : '<span class="nrec">not rec.</span>';
+function runGap(cb) {
+  if (!LAST) return; const SRC = BASE || LAST; $('gapStatus').textContent = 'computing… (no-gap design)'; $('bGap').disabled = true;
+  const dc = parseFloat($('coreDc').value); P2.GAPF.CORE_DC = isNaN(dc) ? -50 : dc;
+  const it = P2.gapStudyIter(SRC.input), t0 = performance.now();
+  const step = () => {
+    let x;
+    try { x = it.next(); } catch (e) { $('gapStatus').textContent = 'error: ' + (e.message || e); $('bGap').disabled = false; return; }
+    if (!x.done) { const v = x.value; $('gapStatus').textContent = `computing… n = ${v.n}, ${METH[v.meth].split(' ')[0]} (${v.done} variants done, ${((performance.now() - t0) / 1000).toFixed(0)} s)`; setTimeout(step, 0); return; }
+    $('bGap').disabled = false;
+    try {
+      GAP = x.value; GAP.src = SRC; BASE = BASE || LAST;
+      const g = GAP, s0 = g.base.result.summary, RC = P2.gapRecommend(g);   /* mark the rule-B choice */
+      let h = `<tr><th class="l">n</th><th class="l">method</th><th>J<sub>Z</sub></th><th>T<sub>Bt</sub></th><th>Q</th><th>Q<sub>bass</sub></th><th>Q<sub>BTB</sub></th><th>overall</th><th title="gap T grade: ok = every gap note ≥ T_Bt^floor (154.9); allowed = ≥ 142.8 (extended floor) and T lp·lp+1 ≥ 141.7; else not rec.">gap T (lbf)</th><th title="geomean of the plain tensions at lp and lp+1 (lbf); 141.7 = (W+M)/2, 147.6 = W">T lp·lp+1</th><th>Cu wrap</th><th class="l">note</th><th></th></tr>`;
+      h += `<tr><td class="l">0</td><td class="l">no gap</td><td>${f1(s0.J_Z)} ${badge(s0.J_Z_grade)}</td><td>${f1(s0.T_Bt)}</td><td>${s0.Q_max.toFixed(3)}</td><td>${s0.Q_bass.toFixed(3)}</td><td>${s0.Q_BTB.toFixed(3)}</td><td>${badge(s0.Q_grade)}</td><td></td><td></td><td></td><td class="l mu">${g.factory ? `<b>factory gap ${g.factory} set aside: study from gap 0</b> · ` : ''}J<sub>Z</sub> ${f1(s0.J_Z)} vs ${f1(g.thr)} (J<sup>start</sup> ${f1(g.Jstart)}, reference) → ${g.target ? 'gap recommended' : 'no gap recommended'}${g.factory ? (g.target ? ' (agrees with the factory)' : ' (factory has one)') : ''}${RC.row ? '' : ' · <b style=\"color:var(--am)\">← proposed</b>'}</td><td></td></tr>`;
+      g.rows.forEach((r, i) => {
+        if (r.error) { h += `<tr><td class="l">${r.n}</td><td class="l">${METH[r.meth]}</td><td colspan="11" class="l dn">${r.error}</td></tr>`; return; }
+        const s = r.s, ts = r.notes.map(x => x.T), mk = (ok, bk) => ok ? (bk ? 'ok' : '<span class="nrec">not rec.</span>') : '<span class="dn">no</span>';
+        const flags = [RC.row === r ? '<b style="color:var(--am)">← proposed</b>' : '', r.factory ? '<b>factory n</b>' : '', pinText(s, true), `Λ ${s.Lambda_des.toFixed(0)} ¢ (Δ ${s.dLambda >= 0 ? '+' : ''}${s.dLambda.toFixed(0)})`, r.sameAs ? `<b>same point as n = ${r.sameAs}: smaller n preferred</b>` : '', `gap ${s.gap_rate.toFixed(1)} ¢/note`, r.cuXM ? `<span style="color:#e09050">XM core ×${r.cuXM}</span>` : '', r.atFloor ? 'J<sub>Z</sub> at floor' : '', s.Q_bass > 1.10 + 1e-9 ? 'Q<sub>bass</sub> over' : '', s.Q_BTB >= 1.053 ? 'Q<sub>BTB</sub> over' : '', s.s_lp3_ok === false ? `<span class="bOver">s<sup>lp3</sup> ${s.s_lp3.toFixed(1)} over</span>` : ''].filter(Boolean).join(', ');
+        h += `<tr><td class="l">${r.n}</td><td class="l">${METH[r.meth]}</td><td>${f1(s.J_Z)} ${badge(s.J_Z_grade)}</td><td>${f1(s.T_Bt)}</td><td>${s.Q_max.toFixed(3)}</td><td>${s.Q_bass.toFixed(3)}</td><td>${s.Q_BTB.toFixed(3)}</td><td>${badge(s.Q_grade)}</td>` +
+          `<td>${Math.min(...ts).toFixed(1)}–${Math.max(...ts).toFixed(0)} ${tgB(r.tGrade)}</td><td>${s.lp_T_gm.toFixed(1)}</td><td>${mk(r.cu, r.cuBook)}</td><td class="l mu">${flags}</td><td><button class="btn2" style="padding:2px 8px" onclick="showGap(${i})">show</button></td></tr>`;
+      });
+      $('gapTbl').innerHTML = h; $('gapWrap').style.display = 'block';
+      $('gapStatus').textContent = g.rows.length ? `${g.rows.length} variants` : 'no variants';
+      if (typeof cb === 'function') cb();
+    } catch (e) { $('gapStatus').textContent = 'error: ' + (e.message || e); }
+  };
+  setTimeout(step, 30);
+}
+function showGap(i) {
+  const r = GAP.rows[i]; const out = r.out; out.input = { ...BASE.input }; out.surveyNotes = []; out.mode = BASE.mode;
+  out.gapLabel = `gap ${r.n} added (${{ '1': 'M1', '1s': 'M1s', '1f': 'M1+floor', '2': 'M2', '2s': 'M2s' }[r.meth]}, gap ${r.s.gap_rate.toFixed(1)} ¢/note)`;
+  out.gapState = `study:${r.n}:${r.meth}`;
+  LAST = out; render(out, []); $('bBack').style.display = 'inline-block'; gapBarSync(out, 'from the gap study', 'study');
+  $('gapDetail').innerHTML = `<b>Showing n = ${r.n}, ${METH[r.meth]}.</b> Gap notes (cores chosen with the fewest notes outside the recommended limits, then the thickest; non-increasing upward):` +
+    '<table class="t" style="margin-top:6px"><tr><th class="l">m</th><th>L</th><th>T</th><th>d<sub>eff</sub></th><th>copper wrap: core d / D / d<sub>w</sub> / core B%</th></tr>' +
+    r.notes.map(x => { const c = p => p ? `${p.d.toFixed(3)}${p.grade === 'XM' ? ' <b style="color:#e09050">XM</b>' : ''} / ${p.D.toFixed(3)} / ${p.dw.toFixed(3)} / ${(100 * p.B).toFixed(0)}% (upper ${(100 * p.up).toFixed(1)}%)${p.book ? '' : ' <span class="nrec">not rec.</span>'}` : '<span class="dn">none</span>';
+      return `<tr><td class="l">${x.m}</td><td>${x.L.toFixed(0)}</td><td>${x.T.toFixed(1)}</td><td>${x.d_eff.toFixed(3)}</td><td>${c(x.copper.pick)}</td></tr>`; }).join('') + '</table>' +
+    `<div class="note">Core d is non-increasing upward within the gap, by one gauge step (0.025 mm) per note at most; no constraint across the BTB. <span class="nrec">not rec.</span> = not recommended: outside the recommended limits (d<sub>w</sub> &lt; 0.235 mm or core B% &gt; ${(100 * P2.GAPF.B_BOOK).toFixed(1)} %), only within the limits of real strings; not an acceptable design result. The bridge spacing for D is not checked.</div>`;
+}
+function backToBase() { if (!BASE) return; LAST = BASE; render(BASE, []); $('bBack').style.display = 'none'; $('gapDetail').innerHTML = ''; gapBarSync(BASE, 'as built', 'built'); }
+/* gap bar — As built (measured gap), Proposed (least-gap rule), and ± one wound gap note (M1) */
+/* hitch pins (strict count) */
+function pinText(s, short) {
+  const p = s.pins; if (!p || p.level === 'same') return '';
+  if (short) return p.short > 0 ? `<span class="${p.level === 'caution' ? 'bOver' : 'bUnder'}">pins −${p.short} (share ${p.shareT.toFixed(0)} lbf)</span>` : 'pins ok';
+  let t = `<b>Hitch pins (check on the piano).</b> Strict count of the current pins (wound string = one pin each, plain group = strings ÷ 2 rounded up): ${p.avail} available, ${p.req} needed by this layout.`;
+  if (p.short > 0) t += ` <span class="${p.level === 'caution' ? 'bOver' : 'bUnder'}">${p.short} short</span>: put both eyes of ${p.short} bichord(s) on one pin (as in the Parsons GA1 retrofit) or add ${p.short} pin(s). ` +
+    `A shared pin carries 2 × ${p.shareT.toFixed(0)} lbf` + (p.ownLoopT ? `; this piano's loops there carry 2 × ${p.ownLoopT.toFixed(0)} lbf` : '') +
+    `; loops of about 2 × ${p.ref} lbf are carried at lp in Steinway D and Seiler 206` + (p.level === 'caution' ? ' — <b>above that: examine the pin and plate before sharing</b>.' : '.');
+  return t;
+}
+const METHS = { '1': 'M1', '1s': 'M1s', '1f': 'M1f', '2': 'M2', '2s': 'M2s' };
+function gapBarSync(out, label, mode) {
+  const s = out.result.summary; $('gbN').textContent = `n = ${s.gap}`; $('gbStat').innerHTML = (label || '') + (mode === 'theory' && out.gapReason ? ' — ' + out.gapReason : '');
+  for (const [id, m] of [['gbBuilt', 'built'], ['gbTheory', 'theory']]) $(id).style.outline = mode === m ? '2px solid var(--am)' : '';
+  $('gbMinus').disabled = s.gap <= 0;
+}
+function showPrepared(out, label, mode) {
+  out.input = { ...BASE.input }; out.surveyNotes = []; out.mode = BASE.mode; out.gapLabel = label; out.gapState = mode === 'manual' ? 'manual:' + out.result.summary.gap : mode;
+  LAST = out; render(out, []); $('bBack').style.display = out === BASE ? 'none' : 'inline-block'; gapBarSync(out, label, mode);
+}
+function gapBuilt() { if (!BASE) return; backToBase(); }
+function gapTheory() {
+  if (!BASE) return;
+  const go = () => {
+    const rc = P2.gapRecommend(GAP);
+    const o = rc.row ? rc.row.out : GAP.base; o.gapReason = rc.reason;
+    showPrepared(o, rc.row ? `proposed (least-gap rule): gap ${rc.n}, ${METHS[rc.row.meth]}, ${rc.row.s.gap_rate.toFixed(1)} ¢/note` : 'proposed (least-gap rule): gap 0', 'theory');
+  };
+  if (GAP && GAP.src === BASE) go(); else { $('gbStat').textContent = 'running the gap study…'; runGap(go); }
+}
+function showPreparedManual(n) {
+  const dc = parseFloat($('coreDc').value); P2.GAPF.CORE_DC = isNaN(dc) ? -50 : dc;
+  const o = P2.gapManual(BASE.input, n);
+  const s = o.result.summary, gt = s.gap > 0 ? `, gap T ${s.gap_T_grade === 'nrec' ? 'not rec.' : s.gap_T_grade}` : '';
+  showPrepared(o, `manual: gap ${n} (M1${n > 0 ? `, ${s.gap_rate.toFixed(1)} ¢/note` : ''}${o.manual.factory > 0 ? `; factory gap ${o.manual.factory} set aside` : ''}${gt})`, 'manual');
+}
+function gapStep(d) {
+  if (!BASE || !LAST) return;
+  const n = Math.max(0, Math.min(12, LAST.result.summary.gap + d));
+  $('gbStat').textContent = 'computing…';
+  setTimeout(() => {
+    try {
+      showPreparedManual(n);
+    } catch (e) { $('gbStat').textContent = 'error: ' + (e.message || e); }
+  }, 20);
+}
+
+function exportCSV() {
+  if (!LAST) return; const s = LAST.result.summary, n = fsafe($('name').value);
+  const meta = [`# ${VERSION}  ${new Date().toISOString().slice(0, 10)}  instrument: ${$('name').value || '(unnamed)'}  input: ${LAST.mode}`,
+    ...(LAST.result.summary.pins && LAST.result.summary.pins.level !== 'same' ? [`# hitch_pins strict: available=${LAST.result.summary.pins.avail} needed=${LAST.result.summary.pins.req} short=${LAST.result.summary.pins.short}${LAST.result.summary.pins.short ? ` shared_pin_T=${LAST.result.summary.pins.shareT.toFixed(1)} ref_loop_T=${LAST.result.summary.pins.ref}` : ''} (check on the piano)`] : []),
+    `# shown: ${LAST.gapLabel ? LAST.gapLabel + (LAST.gapReason && /proposed/.test(LAST.gapLabel) ? ' - ' + LAST.gapReason : '') : 'as built'}`,
+    `# A4_now=${LAST.input.A4now} A4_after=${LAST.input.A4} stretch=${LAST.input.stretch ? 'Railsback' : 'none'} stringing=${LAST.input.single ? 'single' : 'pair'}`,
+    `# m_Bt=${s.m_Bt} lp=${s.lp} T_Bt=${s.T_Bt.toFixed(1)} (${s.binding}) J_Z=${s.J_Z.toFixed(1)} (${s.J_Z_grade}) J_Z_now=${s.J_Z_act.toFixed(1)} J_T=${s.J_T.toFixed(3)}`,
+    `# Q_bass=${s.Q_bass.toFixed(4)} (${s.Q_bass_grade}; Z_1=${s.Z_1.toFixed(0)}) Q_BTB=${s.Q_BTB.toFixed(4)} Q_tenor=${s.Q_tenor.toFixed(4)} Q_end=${s.Q_end.toFixed(4)} Q_total=${s.Q_total.toFixed(4)} grade=${s.Q_grade}`,
+    `# T_p_min=${s.T_p_min.toFixed(1)} at m${s.m_T_p_min}  Z_Bt=${s.Z_Bt.toFixed(1)} Z_Bt_max=${s.Z_Bt_max.toFixed(1)}  s=${s.s_trunk.toFixed(2)} (${s.s_rule})`,
+    ...(s.gap > 0 ? [`# gap=${s.gap} gap_rate=${s.gap_rate.toFixed(1)} gap_T_min=${s.gap_T_min.toFixed(1)} T_lp_gm=${s.lp_T_gm.toFixed(1)} gap_T_grade=${s.gap_T_grade}`] : []),
+    `# s_lp3=${s.s_lp3 != null ? s.s_lp3.toFixed(1) : ''} (${s.s_lp3_ok ? 'within' : 'OVER'} ${s.gap > 0 ? '|s_gap|' : '|s_bass|'}=${s.s_lp3_bound.toFixed(1)}) lpz_line=${s.s_lpz != null ? s.s_lpz.toFixed(1) + ' to m' + s.lpz_end : 'none'}${s.lpz_flag ? ' [' + s.lpz_flag + ']' : ''}${s.J_Z_direct != null ? ` J_Z_ref=Z_lp_ref J_Z_actual_Bt_lp=${s.J_Z_direct.toFixed(1)}` : ''}`,
+    `# Z_1_offset_technician=${s.z1_offset || 0} cents${s.z1_offset ? ` (rule Z_1=${s.Z_1_rule.toFixed(0)}, rule Lambda=${s.Lambda_rule.toFixed(1)})` : ''}`,
+    `# bass_core: Paper I supplement rule, d_1=${s.bass_d1 != null ? s.bass_d1.toFixed(4) : ''} d_Bt=${s.bass_dBt != null ? s.bass_dBt.toFixed(3) : ''} (raw), sigma=m+3N, D theoretical (copper), D/d max ${s.bass_Dd_max != null ? s.bass_Dd_max.toFixed(2) : ''}${s.bass_Dd_over && s.bass_Dd_over.length ? ' over 5 at m' + s.bass_Dd_over.join(' m') : ''}`,
+    `# wire_mode=${wireMode()}${WA.notes.some(x => x.type !== x.auto) ? ' with changes by hand' : ''} types=${WA.runs.map(r => `${r.wound ? 'core ' : ''}${r.type === 'Rö' ? 'Roslau' : r.type}:m${r.a < 1 ? r.a + '..' : r.a + '-'}${r.b}`).join(' ')} B_outside_limits now=${WA.now.over}+${WA.now.under} new=${WA.opt.over}+${WA.opt.under} accepted_on_pair_mean now=${WA.now.pair} new=${WA.opt.pair} step_BTB=${(Math.abs(WA.bridge) * 100).toFixed(1)} step_wound_plain=${(Math.abs(WA.wp) * 100).toFixed(1)}; I4 after Roberts (1990) ch. 6 with winding and bare core ends 12.7 mm`,
+    `# braces=${s.brace_list.slice().sort((a, b) => a - b).join(' ')} (${s.brace_src})${WA.cuts.inPair.length ? ' inside a wire pair: ' + WA.cuts.inPair.join(' ') : ''}`,
+    `# Lambda_new=${s.Lambda_des.toFixed(1)} Lambda_now=${s.Lambda_act.toFixed(1)} dLambda=${s.dLambda.toFixed(1)} cents (bass vs treble, split at the bridge break; diagnostic only; string-side, soundboard not included)`,
+    reloadLine()];
+  const hdr = 'm,N,L_mm,d_now,D_now,B_now_pct_Roeslau,B_now_flag,T_now_lbf,Z_now,d_trunk,d_new,T_new_lbf,Z_new,dZ_cents,source,core_d,core_grade,D_new,wrap_dw,D_over_d,wire_type,B_new_pct,B_new_flag,I4_now_cents,I4_new_cents,wrap_now';
+  const body = allRows(LAST).map(x => [x.m, x.N, String(+x.L.toFixed(6)), x.d_act, x.D_act || '', coreNow(x) != null ? (coreNow(x) * 100).toFixed(1) : '', bNowFlag(x), x.T_act.toFixed(2), x.Z_act.toFixed(1), x.d_trunk != null ? x.d_trunk.toFixed(3) : '', x.d_new != null ? x.d_new.toFixed(3) : '', x.T_new.toFixed(2), x.Z_new.toFixed(1), (1200 / Math.log(4) * Math.log(x.Z_new / x.Z_act)).toFixed(1), x.source.replace(/[^\x20-\x7e]/g, ''), x.d_core != null ? x.d_core.toFixed(3) : '', x.d_core != null ? (x.bass_core ? 'bass (Roslau B% ref.)' : (x.core_grade === 'XM' ? 'XM' : 'Roslau') + (x.core_book ? '' : ' not-recommended')) : '', x.D_new != null ? x.D_new.toFixed(3) : '', x.dw != null ? x.dw.toFixed(3) : '', x.D_new != null && x.d_core ? (x.D_new / x.d_core).toFixed(2) : '', { 'Rö': 'Roslau', XM: 'Paulello_XM', M: 'Paulello_M', '0': 'Paulello_0', '1': 'Paulello_1' }[WA.by[x.m].type], (WA.by[x.m].Bo * 100).toFixed(1), WA.by[x.m].xo === 2 ? 'over' : WA.by[x.m].xo === 1 ? 'pair-ok' : WA.by[x.m].Bo < P2W.LO - 1e-9 ? 'under' : '', WA.by[x.m].In.toFixed(3), WA.by[x.m].Io.toFixed(3), x.D_act ? (LAST.input.rows.find(q => q.m === x.m) || {}).wr || 'copper' : ''].join(','));
+  const csv = meta.map(ascii).join('\n') + '\n' + hdr + '\n' + body.join('\n');
+  const ta = $('outcsv'); ta.value = csv; $('csvBox').style.display = 'block';
+  try { navigator.clipboard.writeText(csv).then(() => { $('status').textContent = `CSV copied (p2_onepass_${n}.csv) — paste into a spreadsheet; also shown below`; }, () => { $('status').textContent = 'copy refused — select the text below'; }); }
+  catch (e) { $('status').textContent = 'copy refused — select the text below'; }
+}
+(function () {
+  const T = (rows, title) => `<b>${title}</b><table class="t" style="margin:6px 0 10px"><tr><th class="l">piano</th><th>points</th><th>max L err ¢</th><th>max T err ¢</th><th>J<sub>Z</sub> full</th><th>simplified</th><th>ΔJ<sub>Z</sub></th><th>Q full</th><th>simplified</th><th>ΔQ</th><th>grades same</th><th>proposed gap n (full → simplified)</th></tr>` +
+    rows.map(o => `<tr><td class="l">${o.piano}</td><td>${o.npts}</td><td>${o.maxLerr_c}</td><td>${o.maxTerr_c}</td><td>${o.J_full}</td><td>${o.J_simp}</td><td>${o.dJ}</td><td>${o.Q_full.toFixed(3)}</td><td>${o.Q_simp.toFixed(3)}</td><td>${o.dQ.toFixed(3)}</td><td>${o.grade_same ? 'yes' : '<span class="dn">no</span>'}</td><td>${o.gapB_full === o.gapB_simp ? o.gapB_full : `<span class="dn">${o.gapB_full} → ${o.gapB_simp}</span>`}</td></tr>`).join('') + '</table>';
+  const sm = rows => { const a = rows.map(o => Math.abs(o.dJ)), q = rows.map(o => Math.abs(o.dQ)); return `max |ΔJ<sub>Z</sub>| ${Math.max(...a).toFixed(1)} ¢, max |ΔQ| ${Math.max(...q).toFixed(3)}, grade changes ${rows.filter(o => !o.grade_same).length}/18, proposed-gap changes ${rows.filter(o => o.gapB_full !== o.gapB_simp).length}/18 (${rows.filter(o => o.gapB_full !== o.gapB_simp).map(o => `${o.piano} ${o.gapB_full}→${o.gapB_simp}`).join(', ')})`; };
+  $('surveyErr').innerHTML = '<b>Simplified-survey error (18 measured pianos).</b> Each full survey was reduced to the points listed in ② and rebuilt by the polynomial method; ' +
+    'pairing and the single-trend value were taken from the full design so that only the survey changes. Error = (simplified design) − (full design). L error in cents of length (1200/ln 2), T error in Z-cents (1200/ln 4) of the current tension. The proposed gap n (least-gap rule) is found for both, the simplified one with the pairing re-formed from L as in normal use. ' +
+    `Minimal points: ${sm(SERR.e0)}. Minimal points + every 4th note: ${sm(SERR.e4)}. ` +
+    'J<sub>Z</sub> errors come mainly from the lp-group choice turning on small differences in L near the break; Q errors from the bass D curve. A changed proposed gap n comes from the lengths interpolated near the break: Feurich, the gap-0 J<sub>Z</sub> moves across the threshold J<sub>Z</sub><sup>floor</sup> + 2|s<sup>bass</sup>|; C7B, J<sub>Z</sub> of the n = 4 variant moves from 63.2 to 160.8 ¢ (threshold 147.5), but the cores of n = 6 are outside the recommended limits, so n = 4 stays; Tallinn, no variant reaches the threshold and n = 5 and 6 are 5.8 ¢ apart. Where the gap choice matters, measure every note near the break.' +
+    '<details><summary>per-piano tables</summary>' + T(SERR.e0, 'Minimal points') + T(SERR.e4, 'Minimal points + every 4th note') + '</details>';
+})();
+</script>
+</body>
+</html>

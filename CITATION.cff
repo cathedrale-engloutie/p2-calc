@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use P2-calc, please cite the Zenodo record and the paper."
+title: "P2-calc v1.0: Calculator, Input Data and Scripts for 'String-Only Redesign of the Grand Piano Bass/Treble Break'"
+type: software
+version: "1.0"
+doi: 10.5281/zenodo.25386244
+license: CC-BY-4.0
+repository-code: "https://github.com/cathedrale-engloutie/p2-calc"
+authors:
+  - family-names: Kawamura
+    given-names: Morito
+    orcid: "https://orcid.org/0009-0008-9315-7037"
+preferred-citation:
+  type: article
+  title: "String-Only Redesign of the Grand Piano Bass/Treble Break: A Reproducible One-Pass Procedure Based on the Loudness Factor"
+  authors:
+    - family-names: Kawamura
+      given-names: Morito
+      orcid: "https://orcid.org/0009-0008-9315-7037"
+  doi: 10.5281/zenodo.25386137

@@ -1,0 +1,9 @@
+file,instrument,J_Z_n0,threshold,n,J_Z_with_gap,additional_hitch_pins,shared_load_lbf,rule,reason
+tallinn_pf_parlour.csv,Tallinn PF Parlour,697,148,5,198,0,,B-least,no acceptable variant reaches 148.4: the least J_Z
+steinway_b.csv,Steinway B,336,152,6,118,3,204.7,B,smallest acceptable n with J_Z ≤ J_Z^floor + 2|s^bass| = 151.6
+steinway_l.csv,Steinway L,214,181,2,179,1,183.6,B,smallest acceptable n with J_Z ≤ J_Z^floor + 2|s^bass| = 181.1
+yamaha_c3a.csv,Yamaha C3A,197,178,2,130,1,187.9,B,smallest acceptable n with J_Z ≤ J_Z^floor + 2|s^bass| = 177.9
+yamaha_c7.csv,Yamaha C7,299,147,6,137,3,202.6,B,smallest acceptable n with J_Z ≤ J_Z^floor + 2|s^bass| = 147.2
+yamaha_c7b.csv,Yamaha C7B,311,148,4,63,2,205.5,B,smallest acceptable n with J_Z ≤ J_Z^floor + 2|s^bass| = 147.5
+yamaha_g2e.csv,Yamaha G2E,440,186,4,136,1,173.0,B,smallest acceptable n with J_Z ≤ J_Z^floor + 2|s^bass| = 185.6
+schiller_baby_grand_1930s.csv,"Schiller baby-grand 1930s (light tension, irregular)",196,189,3,116,1,167.5,B,smallest acceptable n with J_Z ≤ J_Z^floor + 2|s^bass| = 189.2

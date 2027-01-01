@@ -1,0 +1,20 @@
+file,instrument,m_Bt,m_lp,J_Z_as_found,grade_as_found,J_Z_design,grade_design,T_Bt_lbf,set_by,Q_max,Q_BTB,n_gap_proposed
+tallinn_pf_parlour.csv,Tallinn PF Parlour,20,26,215,M,198,M,163.2,lowering ρ 0.9,1.031,0.953,5
+boesendorfer_225_42k.csv,Bösendorfer 225 #42k,19,20,558,X,143,W,166.1,lowering ρ 0.9,1.017,0.845,0
+boesendorfer_225_43k.csv,Bösendorfer 225 #43k,23,24,354,Wk,61,W,178.1,J_Z = J_Z^floor,1.016,0.867,0
+boesendorfer_200_40k.csv,Bösendorfer 200 #40k,26,27,168,M,59,W,203.0,J_Z = J_Z^floor,1.032,0.933,0
+feurich_188.csv,Feurich,26,27,572,X,147,W,175.5,Z_Bt^min,1.030,0.924,0
+kawai_kg6c.csv,Kawai KG6C,26,27,202,M,99,W,192.4,J_T,0.997,0.891,0
+overs_225.csv,Overs 225,23,24,155,M,67,W,194.2,J_Z = J_Z^floor,1.001,1.049,0
+seiler_206.csv,Seiler 206,26,27,383,Wk,78,W,187.7,J_T,1.007,0.876,0
+steinway_d_hm.csv,Steinway D HM,20,21,-10,W,58,W,147.4,lowering ρ 0.9,0.996,1.037,0
+steinway_d_ny_1923.csv,Steinway D NY,20,21,44,W,51,W,152.6,J_Z = J_Z^floor,1.010,1.023,0
+steinway_b.csv,Steinway B,20,21,417,Wk,336,Wk,154.9,lowering ρ 0.9 → T_Bt^floor,0.995,1.100,6
+steinway_l.csv,Steinway L,26,27,601,X,214,M,162.3,lowering ρ 0.9,1.018,0.925,2
+weber_1918.csv,Weber,28,29,220,M,175,M,164.5,lowering ρ 0.9,1.014,0.936,0
+yamaha_c3a.csv,Yamaha C3A,26,27,404,Wk,197,M,161.4,lowering ρ 0.9 (Q: −8¢),1.018,1.053,2
+yamaha_c3b.csv,Yamaha C3B,26,27,396,Wk,122,W,165.5,lowering ρ 0.9 (Q: −7¢),1.006,1.053,0
+yamaha_c7.csv,Yamaha C7,20,21,577,X,299,Wk,157.0,lowering ρ 0.9,1.034,0.989,6
+yamaha_c7b.csv,Yamaha C7B,20,21,455,X,311,Wk,156.2,lowering ρ 0.9,1.004,1.049,4
+yamaha_g2e.csv,Yamaha G2E,26,29,247,M,188,M,163.8,lowering ρ 0.9,1.024,0.900,4
+schiller_baby_grand_1930s.csv,"Schiller baby-grand 1930s (light tension, irregular)",27,28,171,M,196,M,154.9,lowering ρ 0.9 (Q: −35¢) → floor T_Bt^floor · Z_1 −59¢ (3357),1.011,1.022,3

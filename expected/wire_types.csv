@@ -1,0 +1,58 @@
+file,instrument,mode,over_as_found,under_as_found,over_design,under_design,step_wound_plain_points,types
+tallinn_pf_parlour.csv,Tallinn PF Parlour,mix,0,23,0,0,1.7,core 0:1..15 core Roslau:16..24 core XM:25..25 1:26..28 0:29..50 Roslau:51..86 XM:87..88
+tallinn_pf_parlour.csv,Tallinn PF Parlour,ro,0,23,0,27,25.1,core Roslau:1..25 Roslau:26..88
+tallinn_pf_parlour.csv,Tallinn PF Parlour,pau,0,23,0,0,1.7,core 0:1..15 core M:16..24 core XM:25..25 1:26..28 0:29..50 M:51..86 XM:87..88
+boesendorfer_225_42k.csv,Bösendorfer 225 #42k,mix,25,16,0,0,2.4,core 0:-3..-2 core Roslau:-1..19 1:20..23 0:24..40 Roslau:41..67 XM:68..88
+boesendorfer_225_42k.csv,Bösendorfer 225 #42k,ro,25,16,14,15,18.1,core Roslau:-3..19 Roslau:20..88
+boesendorfer_225_42k.csv,Bösendorfer 225 #42k,pau,25,16,0,0,2.9,core 0:-3..0 core M:1..19 1:20..23 0:24..40 M:41..63 XM:64..88
+boesendorfer_225_43k.csv,Bösendorfer 225 #43k,mix,27,6,0,0,2.2,core 0:-3..1 core Roslau:2..23 1:24..25 0:26..33 Roslau:34..63 XM:64..88
+boesendorfer_225_43k.csv,Bösendorfer 225 #43k,ro,27,6,8,8,16.5,core Roslau:-3..23 Roslau:24..88
+boesendorfer_225_43k.csv,Bösendorfer 225 #43k,pau,27,6,0,0,1.6,core 0:-3..1 core M:2..23 1:24..25 0:26..33 M:34..63 XM:64..88
+boesendorfer_200_40k.csv,Bösendorfer 200 #40k,mix,32,2,0,0,9.3,core 0:1..4 core Roslau:5..9 core 0:10..12 core Roslau:13..26 0:27..38 Roslau:39..67 XM:68..88
+boesendorfer_200_40k.csv,Bösendorfer 200 #40k,ro,32,2,13,4,16.1,core Roslau:1..26 Roslau:27..88
+boesendorfer_200_40k.csv,Bösendorfer 200 #40k,pau,32,2,0,0,9.7,core 0:1..4 core M:5..9 core 0:10..12 core M:13..26 0:27..38 M:39..67 XM:68..88
+feurich_188.csv,Feurich,mix,17,14,0,0,3.3,core 0:1..17 core Roslau:18..26 1:27..30 0:31..46 Roslau:47..68 XM:69..88
+feurich_188.csv,Feurich,ro,17,14,12,21,19.2,core Roslau:1..26 Roslau:27..88
+feurich_188.csv,Feurich,pau,17,14,0,0,3.8,core 0:1..17 core M:18..26 1:27..30 0:31..46 M:47..64 XM:65..88
+kawai_kg6c.csv,Kawai KG6C,mix,32,2,0,0,4.9,core 0:1..2 core Roslau:3..26 Roslau:27..60 XM:61..88
+kawai_kg6c.csv,Kawai KG6C,ro,32,2,11,0,4.9,core Roslau:1..26 Roslau:27..88
+kawai_kg6c.csv,Kawai KG6C,pau,32,2,0,0,5.5,core 0:1..2 core M:3..8 core 0:9..11 core M:12..26 M:27..60 XM:61..88
+overs_225.csv,Overs 225,mix,24,10,0,0,7.2,core Roslau:1..23 0:24..42 Roslau:43..66 XM:67..88
+overs_225.csv,Overs 225,ro,24,10,12,10,14.0,core Roslau:1..23 Roslau:24..88
+overs_225.csv,Overs 225,pau,24,10,0,0,7.6,core M:1..23 0:24..42 M:43..66 XM:67..88
+seiler_206.csv,Seiler 206,mix,9,2,0,0,3.6,core 0:1..2 core Roslau:3..26 0:27..40 Roslau:41..82 XM:83..88
+seiler_206.csv,Seiler 206,ro,9,2,2,0,11.0,core Roslau:1..26 Roslau:27..88
+seiler_206.csv,Seiler 206,pau,9,2,0,0,4.1,core 0:1..2 core M:3..26 0:27..40 M:41..76 XM:77..88
+steinway_d_hm.csv,Steinway D HM,mix,0,7,0,0,1.0,core 0:1..4 core Roslau:5..20 0:21..41 Roslau:42..71 XM:72..88
+steinway_d_hm.csv,Steinway D HM,ro,0,7,0,7,5.7,core Roslau:1..20 Roslau:21..88
+steinway_d_hm.csv,Steinway D HM,pau,0,7,0,0,0.4,core 0:1..6 core M:7..8 core 0:9..11 core M:12..20 0:21..41 M:42..69 XM:70..88
+steinway_d_ny_1923.csv,Steinway D NY,mix,0,7,0,0,0.1,core 0:1..4 core Roslau:5..20 0:21..41 Roslau:42..71 XM:72..88
+steinway_d_ny_1923.csv,Steinway D NY,ro,0,7,0,7,6.7,core Roslau:1..20 Roslau:21..88
+steinway_d_ny_1923.csv,Steinway D NY,pau,0,7,0,0,0.5,core 0:1..4 core M:5..20 0:21..41 M:42..69 XM:70..88
+steinway_b.csv,Steinway B,mix,1,28,0,1,5.9,core 0:1..14 core Roslau:15..20 1:21..26 0:27..51 Roslau:52..82 XM:83..88
+steinway_b.csv,Steinway B,ro,1,28,1,17,19.9,core Roslau:1..20 Roslau:21..88
+steinway_b.csv,Steinway B,pau,1,28,0,1,6.6,core 0:1..13 core M:14..20 1:21..26 0:27..51 M:52..82 XM:83..88
+steinway_l.csv,Steinway L,mix,14,20,0,0,1.4,core 0:1..18 core Roslau:19..26 1:27..28 0:29..50 Roslau:51..84 XM:85..88
+steinway_l.csv,Steinway L,ro,14,20,2,25,15.6,core Roslau:1..26 Roslau:27..88
+steinway_l.csv,Steinway L,pau,14,20,0,0,0.8,core 0:1..18 core M:19..26 1:27..28 0:29..50 M:51..78 XM:79..88
+weber_1918.csv,Weber,mix,0,6,0,0,3.3,core 1:1..5 core 0:6..10 core 1:11..12 core 0:13..22 core Roslau:23..28 1:29..32 0:33..36 Roslau:37..87 XM:88..88
+weber_1918.csv,Weber,ro,0,6,1,24,18.9,core Roslau:1..28 Roslau:29..88
+weber_1918.csv,Weber,pau,0,6,0,0,4.0,core 1:1..5 core 0:6..10 core 1:11..12 core 0:13..22 core M:23..28 1:29..32 0:33..36 M:37..87 XM:88..88
+yamaha_c3a.csv,Yamaha C3A,mix,6,17,0,0,1.6,core 0:1..20 core Roslau:21..26 1:27..30 0:31..50 Roslau:51..76 XM:77..88
+yamaha_c3a.csv,Yamaha C3A,ro,6,17,6,21,17.6,core Roslau:1..26 Roslau:27..88
+yamaha_c3a.csv,Yamaha C3A,pau,6,17,0,0,2.3,core 0:1..18 core M:19..26 1:27..30 0:31..50 M:51..74 XM:75..88
+yamaha_c3b.csv,Yamaha C3B,mix,8,11,0,0,0.1,core 0:1..9 core Roslau:10..13 core 0:14..18 core Roslau:19..26 1:27..28 0:29..42 Roslau:43..69 XM:70..88
+yamaha_c3b.csv,Yamaha C3B,ro,8,11,8,10,17.1,core Roslau:1..26 Roslau:27..88
+yamaha_c3b.csv,Yamaha C3B,pau,8,11,0,0,0.8,core 0:1..9 core M:10..13 core 0:14..18 core M:19..26 1:27..28 0:29..42 M:43..69 XM:70..88
+yamaha_c7.csv,Yamaha C7,mix,4,21,0,0,4.3,core Roslau:1..20 1:21..26 0:27..46 Roslau:47..76 XM:77..88
+yamaha_c7.csv,Yamaha C7,ro,4,21,4,19,19.0,core Roslau:1..20 Roslau:21..88
+yamaha_c7.csv,Yamaha C7,pau,4,21,0,0,4.9,core M:1..20 1:21..26 0:27..46 M:47..76 XM:77..88
+yamaha_c7b.csv,Yamaha C7B,mix,7,15,0,0,2.6,core Roslau:1..9 core 0:10..14 core Roslau:15..20 1:21..24 0:25..46 Roslau:47..74 XM:75..88
+yamaha_c7b.csv,Yamaha C7B,ro,7,15,7,11,17.7,core Roslau:1..20 Roslau:21..88
+yamaha_c7b.csv,Yamaha C7B,pau,7,15,0,0,3.2,core 0:1..4 core M:5..9 core 0:10..14 core M:15..20 1:21..24 0:25..46 M:47..62 XM:63..88
+yamaha_g2e.csv,Yamaha G2E,mix,16,14,0,0,6.6,core 1:1..2 core 0:3..20 core Roslau:21..28 1:29..32 0:33..40 Roslau:41..69 XM:70..88
+yamaha_g2e.csv,Yamaha G2E,ro,16,14,9,21,22.0,core Roslau:1..28 Roslau:29..88
+yamaha_g2e.csv,Yamaha G2E,pau,16,14,0,0,7.6,core 1:1..2 core 0:3..20 core M:21..28 1:29..32 0:33..40 M:41..69 XM:70..88
+schiller_baby_grand_1930s.csv,"Schiller baby-grand 1930s (light tension, irregular)",mix,0,30,0,0,3.1,core 1:1..8 core 0:9..10 core 1:11..14 core 0:15..24 core Roslau:25..27 1:28..32 0:33..41 Roslau:42..83 XM:84..88
+schiller_baby_grand_1930s.csv,"Schiller baby-grand 1930s (light tension, irregular)",ro,0,30,0,30,17.8,core Roslau:1..27 Roslau:28..88
+schiller_baby_grand_1930s.csv,"Schiller baby-grand 1930s (light tension, irregular)",pau,0,30,0,0,3.7,core 1:1..8 core 0:9..10 core 1:11..14 core 0:15..22 core M:23..27 1:28..32 0:33..41 M:42..83 XM:84..88

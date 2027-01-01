@@ -1,0 +1,21 @@
+file,instrument,m_Bt,m_lp_as_found,bass_as_found,BTB_as_found,treble_as_found,bass_design,BTB_design,treble_design
+tallinn_pf_parlour.csv,Tallinn PF Parlour,20,26,137,215,57,41,198,55
+boesendorfer_225_42k.csv,Bösendorfer 225 #42k,19,20,33,568,49,48,177,47
+boesendorfer_225_43k.csv,Bösendorfer 225 #43k,23,24,94,378,63,42,56,63
+boesendorfer_200_40k.csv,Bösendorfer 200 #40k,26,27,48,176,49,36,68,46
+feurich_188.csv,Feurich,26,27,150,587,57,41,161,52
+kawai_kg6c.csv,Kawai KG6C,26,27,118,205,51,38,104,51
+overs_225.csv,Overs 225,23,24,149,153,7,45,51,50
+seiler_206.csv,Seiler 206,26,27,176,384,52,37,79,47
+steinway_d_hm.csv,Steinway D HM,20,21,147,1,85,50,68,50
+steinway_d_ny_1923.csv,Steinway D NY,20,21,159,53,85,48,60,48
+steinway_b.csv,Steinway B,20,21,102,432,83,41,351,51
+steinway_l.csv,Steinway L,26,27,153,630,86,37,229,52
+weber_1918.csv,Weber,28,29,157,237,90,37,191,55
+yamaha_c3a.csv,Yamaha C3A,26,27,127,421,74,38,213,58
+yamaha_c3b.csv,Yamaha C3B,26,27,123,417,66,38,139,55
+yamaha_c7.csv,Yamaha C7,20,21,91,598,92,43,320,46
+yamaha_c7b.csv,Yamaha C7B,20,21,287,484,98,45,325,60
+yamaha_g2e.csv,Yamaha G2E,26,29,207,387,54,37,188,56
+schiller_baby_grand_1930s.csv,"Schiller baby-grand 1930s (light tension, irregular)",27,28,129,169,54,36,221,54
+,median,,,137,384,63,41,177,52

@@ -1,0 +1,12 @@
+Copyright (c) 2027 Morito Kawamura
+
+The calculator, scripts, documentation and the author's own data in this record are licensed under
+the Creative Commons Attribution 4.0 International licence (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+Numbers transcribed from third-party publications (see inputs/index.csv) are given with their
+source for reproducibility; the publications themselves are not included and remain under their
+own terms.
+
+The round mark in the calculator's heading ("Piano Cat Cafe", src/ui.html) is the author's personal
+mark. It is not covered by the CC BY licence and may be removed or replaced in adapted versions.

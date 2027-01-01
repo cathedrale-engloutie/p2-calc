@@ -1,0 +1,18 @@
+constant,variant,n_J,max_dJ_cents,at,max_dQ,changes
+alpha,0.345 -> 0.31,13,12.3,Kawai KG6C = Seiler = St B,0.001,--
+alpha,0.345 -> 0.38,14,21.7,Overs,0.007,G: C7B; n: G2E 4->2
+J0 (cents),50 -> 40,5,16.7,St D HM,0.003,--
+J0 (cents),50 -> 60,5,21.7,Overs,0.007,n: G2E 4->2
+T_p^floor (lbf),136.1 -> 132,2,28.2,Tallinn,0.013,n: Tallinn 5->0
+T_p^floor (lbf),136.1 -> 140,2,38.1,Feurich,0.015,"s: Tallinn, St B, C7"
+"T_Bt^floor, N_Bt=2 (lbf)",154.9 -> 150,1,27.8,St B,0.000,n: St B 6->4
+"T_Bt^floor, N_Bt=2 (lbf)",154.9 -> 160,3,28.0,St B,0.017,G: C7B; s: St B
+s_D (cents/note),-5.2 -> -4.6,4,35.0,St B,0.020,n: Tallinn 5->6; s: St B
+s_D (cents/note),-5.2 -> -5.8,1,3.3,St D HM,0.039,G: Bö 200
+Z_lp^ref,"eq. Zref -> max(Z_lp, gm3)",13,16.7,Overs,0.000,G: Feurich; n: Feurich 0->2
+notes in eq. slp3,3 -> 4,0,0.0,,0.000,--
+notes in eq. slp3,3 -> 5,0,0.0,,0.002,--
+gap-tension allowance (cents),-105 -> -100,0,0.0,,0.000,--
+gap-tension allowance (cents),-105 -> -110,0,0.0,,0.000,--
+"gap threshold, factor of |s_bass|",2 -> 1.5,0,0.0,,0.000,n: Weber 0->2
+"gap threshold, factor of |s_bass|",2 -> 2.5,0,0.0,,0.000,"n: C3A 2->0, G2E 4->2"

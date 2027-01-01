@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P2-calc User Manual</title><style>
+:root{color-scheme:light dark;--bg:#fbfaf7;--tx:#22201c;--mu:#6b655b;--bd:#dcd6ca;--am:#8a5a10;--s:#f2eee5}
+@media(prefers-color-scheme:dark){:root{--bg:#141312;--tx:#ddd6cb;--mu:#a0988b;--bd:#36322c;--am:#e0ad58;--s:#1e1c19}}
+*{box-sizing:border-box}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 Georgia,"Times New Roman",serif}
+#ja{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",Meiryo,sans-serif;line-height:1.85;line-break:strict}
+header{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--bd);display:flex;gap:8px;align-items:center;padding:8px 18px;font:14px/1.4 system-ui,sans-serif}
+header b{margin-right:auto}header button{font:inherit;color:inherit;min-height:36px;padding:4px 14px;border:1px solid var(--bd);background:none;border-radius:4px;cursor:pointer}
+header button[aria-pressed=true]{background:var(--am);border-color:var(--am);color:var(--bg)}
+.doc{display:grid;grid-template-columns:230px minmax(0,46em);gap:44px;max-width:1080px;margin:auto;padding:26px 18px 80px}
+html.js .doc{display:none}html.js[data-l=en] #en,html.js[data-l=ja] #ja{display:grid}
+nav{position:sticky;top:80px;align-self:start;font:14px/1.5 system-ui,"Hiragino Sans","Yu Gothic",sans-serif}
+nav ol{list-style:none;margin:8px 0 0;padding:0}nav a{display:block;padding:5px 0;color:inherit;text-decoration:none}nav a:hover{color:var(--am);text-decoration:underline}
+h1{font-size:30px;line-height:1.25;margin:0 0 6px}h2{font-size:22px;line-height:1.35;margin:2.2em 0 .6em;padding-top:.5em;border-top:1px solid var(--bd)}
+.sub{color:var(--mu);font-size:14px}a{color:var(--am);overflow-wrap:anywhere}p,ul,ol{margin:0 0 1em}article li{margin-bottom:.35em}
+.tw{overflow-x:auto;margin:0 0 1.2em}table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.55}
+th,td{text-align:left;vertical-align:top;padding:7px 12px 7px 0;border-bottom:1px solid var(--bd)}th{border-bottom:2px solid var(--am)}td:first-child{min-width:6.5em}
+math[display=block]{overflow-x:auto;padding:8px 0;font-size:1.1em}ul.task-list{list-style:none;padding-left:0}.task-list input{width:17px;height:17px;margin:0 8px 0 0;vertical-align:-3px;accent-color:var(--am)}
+:focus-visible{outline:2px solid var(--am);outline-offset:2px}
+@media(max-width:820px){.doc{grid-template-columns:minmax(0,1fr);gap:10px}nav{position:static;border-bottom:1px solid var(--bd);padding-bottom:14px}}
+@media print{header,nav{display:none}.doc{display:block;padding:0}body{font-size:10.5pt;background:#fff;color:#000}.tw{overflow:visible}tr{break-inside:avoid}}</style><script>(function(){var r=document.documentElement,h=/^#(en|ja)/.exec(location.hash),l=h?h[1]:((navigator.language||'').slice(0,2)=='ja'?'ja':'en');r.className='js';
+function set(x){l=x;r.dataset.l=x;r.lang=x;document.title=document.querySelector('#'+x+' h1').textContent;['en','ja'].forEach(function(k){document.getElementById('b'+k).setAttribute('aria-pressed',k==x)})}
+document.addEventListener('DOMContentLoaded',function(){set(l);if(location.hash){var e=document.getElementById(location.hash.slice(1));e&&e.scrollIntoView()}
+['en','ja'].forEach(function(k){document.getElementById('b'+k).onclick=function(){if(k==l)return;
+var c=null;document.querySelectorAll('#'+l+' h2').forEach(function(q){if(q.getBoundingClientRect().top<130)c=q.id});set(k);
+var e=c&&document.getElementById(c.replace(/^../,k));e?e.scrollIntoView():scrollTo(0,0);history.replaceState(null,'','#'+(e?e.id:k))}})});
+addEventListener('hashchange',function(){var m=/^#(en|ja)/.exec(location.hash);if(m&&m[1]!=l){set(m[1]);var e=document.getElementById(location.hash.slice(1));e&&e.scrollIntoView()}})})();</script></head>
+<body><header><b>P2-calc v1.0</b><button id="ben" lang="en">English</button><button id="bja" lang="ja">日本語</button></header>
+<main><div class="doc" id="en" lang="en"><nav aria-label="Contents"><b>Contents</b><ol><li><a href="#en-1">1. Purpose and scope</a></li><li><a href="#en-2">2. Quick start</a></li><li><a href="#en-3">3. Input</a></li><li><a href="#en-4">4. Running and the gap bar</a></li><li><a href="#en-5">5. Reading the results</a></li><li><a href="#en-6">6. Gap study</a></li><li><a href="#en-7">7. Loading and exporting</a></li><li><a href="#en-8">8. Limits and what to check on the piano</a></li><li><a href="#en-9">9. Symbols and units</a></li></ol></nav><article><h1>P2-calc User Manual</h1><p class="sub">P2-calc v1.0 · Morito Kawamura · CC BY 4.0<br><a href="https://doi.org/10.5281/zenodo.25386244">doi.org/10.5281/zenodo.25386244</a></p>
+<h2 id="en-1">1. Purpose and scope</h2>
+<p>P2-calc proposes a string design for a full restringing of an existing grand piano, from a survey of the strings now on it. It is a single HTML page: it runs offline in any modern browser and sends nothing anywhere. This manual covers P2-calc v1.0. The calculator, its source code, the input files of the paper’s nineteen instruments and the scripts that reproduce the paper’s tables are published on Zenodo (DOI <a href="https://doi.org/10.5281/zenodo.25386244">10.5281/zenodo.25386244</a>), together with the paper (DOI <a href="https://doi.org/10.5281/zenodo.25386137">10.5281/zenodo.25386137</a>). The calculator is also available on GitHub (<a href="https://github.com/cathedrale-engloutie/p2-calc" class="uri">https://github.com/cathedrale-engloutie/p2-calc</a>).</p>
+<p><strong>What it does</strong></p>
+<ul>
+<li>Re-designs the plain-wire gauges from the lowest plain note (lp) to note 88, the wound gap notes on the treble bridge (if any), and the bass Z line from note 1 to the bass/treble bridge break (m_Bt).</li>
+<li>Reports the jump across the break (J_Z), the load ratios Q (new string tension against the current one), the balance Λ, and checks such as the plain-wire tension floor and gauge steps.</li>
+<li>Compares designs with different numbers of wound gap notes and proposes one (the least-gap rule).</li>
+<li>Proposes a wire type (Röslau or Paulello) for every note, and shows the breaking-load ratio B% and the inharmonicity I4 of the current and the new strings.</li>
+</ul>
+<p><strong>What it keeps as it is</strong></p>
+<p>The frame, bridges, speaking lengths and string pairing stay as built. The reference for every load ratio is the set of strings on the piano now, because the frame is known to carry them; it is not a factory specification.</p>
+<p><strong>What it is not</strong></p>
+<p>A design for checking, not a manufacturing order. For the bass bridge it gives a reference core d (on the wire grid) and the theoretical outer diameter D; the wrap wire is not designed, and the string maker finalises core and wrap. The final choice belongs to the technician on site, who hears the piano, together with the owner.</p>
+<h2 id="en-2">2. Quick start</h2>
+<p>Five steps take a measured piano to a design and a figure.</p>
+<ol type="1">
+<li><strong>Load the piano.</strong> In ① choose a sample under <em>Sample</em>, or paste your own survey into ② (format in section 3).</li>
+<li><strong>Set the pitch.</strong> In ① enter <em>A4 now</em> (the pitch the piano is tuned to today) and <em>A4 after</em> (the pitch wanted after restringing).</li>
+<li><strong>Press ▶ Calculate.</strong> The result appears in ③ (cards and notes), ④ (Z, B% and inharmonicity), ⑤ (gauge table).</li>
+<li><strong>Look at the gap.</strong> The gap bar at the top of ③ shows the design <em>As built</em>. Press <em>Proposed</em> for the gap proposed by the calculator’s least-gap rule, or − / + for one wound gap note fewer or more (section 4).</li>
+<li><strong>Export.</strong> <em>Result CSV</em> gives every number; <em>SVG (paper style)</em> gives the figures of the design now shown: Z, B%, I4 or all three (section 7).</li>
+</ol>
+<h2 id="en-3">3. Input</h2>
+<p>The calculator needs the strings as they are now, one row per note, and a few settings.</p>
+<p><strong>Survey table (②)</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Meaning</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>m</td>
+<td>note number, 1 = A0 … 88 = C8; keys below A0 are 0, −1, −2 …</td>
+<td>—</td>
+</tr>
+<tr>
+<td>L</td>
+<td>speaking length, from the agraffe/capo bearing to the front bridge pin, measured roughly centre to centre (measuring between the speaking-side edges and adding the radii is equivalent)</td>
+<td>mm</td>
+</tr>
+<tr>
+<td>d</td>
+<td>plain wire diameter, or core diameter of a wound string</td>
+<td>mm</td>
+</tr>
+<tr>
+<td>D</td>
+<td>outer diameter of a wound string; blank for plain wire</td>
+<td>mm</td>
+</tr>
+<tr>
+<td>N</td>
+<td>strings per note; may be given only where it changes</td>
+<td>—</td>
+</tr>
+<tr>
+<td>wr</td>
+<td>wrap material of a wound string: copper or iron; blank for plain</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>A header row is optional. Lines that do not start with a note number, such as a title, are skipped. A file from the Paper I calculator loads as it is, except a Paper I “full table” file: delete its line m_Bt,m_N=2,m_N=3 and the line of three numbers under it first, or the calculator stops with input errors such as “m20: L = 9”.</p>
+<p><strong>Keys below A0.</strong> For a piano with more than 88 keys (e.g. Bösendorfer 225, 92 keys), add one row per extra key: m = 0, −1, −2, −3; the lowest accepted is −8 (C0). The bass Z line and the core curve run on below A0 with the same slope, Z_1 and d_1 stay at A0, and the extra keys count in Q_bass and Q_total but not in Λ. The stretch curve is extrapolated there. In a simplified survey, measure every one of these keys.</p>
+<p><strong>Full or simplified survey.</strong> <em>Full survey</em> takes every note. <em>Simplified survey</em> takes selected notes and fills the rest by interpolation (polynomial, or monotone cubic). With the minimal points the jump J_Z can move by up to 38.9 ¢ and the proposed gap count can change on 1 of the 18 measured pianos; where the gap matters, measure every note near the break.</p>
+<p><strong>Settings (① and ②)</strong></p>
+<ul>
+<li><em>A4 now / after:</em> the load ratios Q use <em>now</em> as the baseline; a pitch raise shows in Q as (A4 after / A4 now)².</li>
+<li><em>m_Bt:</em> the highest wound note on the bass bridge (the last note before the speaking length increases). Simplified survey only.</li>
+<li><em>m brace:</em> the last note below each treble brace (optional). For both kinds of survey. A wire type may end at a brace, and a brace you enter also ends a pair of notes that share one wire. Left blank, the two places are estimated for reference from the jumps of L within 50 ± 4 and 70 ± 4. Besides the notes on both sides of each brace, measure the notes on both sides of any place where the bridge pins of neighbouring notes look irregular in their line. Pins are sometimes set out of line there to keep the bridge cap from splitting, and the speaking length changes suddenly.</li>
+<li><em>Wrap material:</em> copper or iron, for reading the current bass strings in a simplified survey; a full survey gives it in the wr column. New designs use copper only.</li>
+<li><em>Stretch:</em> Railsback (Paper I) or none.</li>
+<li><em>Stringing:</em> pair (loop) by default; single-string pianos (one wire per string) are marked here. <em>Eye singles</em> and <em>Triplets</em> mark exceptions inside the pairing; left blank, pairing is inferred from L.</li>
+<li><em>Single trend s:</em> auto (recommended), or a number to force one treble slope.</li>
+<li><em>Z_1 offset:</em> a technician’s shift of the lowest bass note’s Z in ¢ (section 5, Λ).</li>
+<li><em>Wire (new design):</em> Mix (Röslau with Paulello XM, 0 and 1; the default), Röslau only, or Paulello only (XM, M, 0 and 1). It changes B% only, and it can be switched after the calculation.</li>
+</ul>
+<h2 id="en-4">4. Running and the gap bar</h2>
+<p>▶ Calculate always designs the piano <em>as built</em>: with the number of wound treble-bridge notes (the gap) it has now. The gap bar at the top of ③ then switches between three views; every view redraws ③–⑤ and the SVG.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>As built</td>
+<td>the design with the measured gap (0 for most pianos)</td>
+</tr>
+<tr>
+<td>Proposed</td>
+<td>runs the gap study (section 6) and shows the gap the least-gap rule chooses, with the reason beside the bar</td>
+</tr>
+<tr>
+<td>− / +</td>
+<td>one wound gap note fewer or more than the design now shown (method M1), from 0 to 12</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Least-gap rule.</strong> A gap is proposed only if the gap-0 design has J_Z ≥ 154 ¢ and J_Z above J_Z^floor + 2|s_bass|. Among acceptable variants, the rule takes the smallest gap count n whose J_Z falls to that threshold. Acceptable means: Q limits met (Q below 1.035 in the tenor, the treble end and the whole keyboard, below 1.053 across the break, and at most 1.10 in the bass), cores within the recommended limits, gap tension ok or allowed, and the lp..lp+2 trend within its bound. If no variant reaches the threshold, it takes the one with the least J_Z. The rule is a calculation rule of this calculator, not a final answer.</p>
+<p><strong>Factory gaps.</strong> On a piano built with a gap (e.g. Yamaha G2E, Tallinn), − / + first set the factory gap aside (its notes become plain, the factory N is kept) and then add n wound bichords. Inside the factory gap any n is allowed; above it the as-built pairing is kept.</p>
+<p><strong>Split pairs.</strong> If the new lp falls inside an as-built pair, the notes box says so; the rest of that pair is strung as a single. Check the hitch pins (section 6).</p>
+<h2 id="en-5">5. Reading the results</h2>
+<p>Read the cards first, then the notes box under them: every warning the design raises is listed there.</p>
+<p><strong>Cards (③)</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Card</th>
+<th>What it tells you</th>
+<th>How to judge it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>m_Bt / lp (PWT)</td>
+<td>the bridge break and the lowest plain note; with a gap, the gap rate, gap tension and hitch pins</td>
+<td>gap tension ok ≥ 154.9 lbf; allowed ≥ 142.8 lbf if T at lp ≥ 141.7 lbf</td>
+</tr>
+<tr>
+<td>T_Bt</td>
+<td>tension of the highest bass-bridge note</td>
+<td>floor 154.9 lbf (bichord) / 136.1 lbf (trichord)</td>
+</tr>
+<tr>
+<td>J_Z (new)</td>
+<td>Z jump across the break, against Z_lp^ref = max(geomean Z of lp, lp+1; of lp..lp+2); without a gap also the actual Bt → lp step</td>
+<td>Well &lt; 154, Moderate &lt; 263, Weak &lt; 450 ¢; never below J_Z^floor = 50 + Δcb</td>
+</tr>
+<tr>
+<td>s^lp3</td>
+<td>ln Z trend over lp..lp+2</td>
+<td>no steeper than the gap rate s_gap (with a gap) or the bass slope s_bass, either sign</td>
+</tr>
+<tr>
+<td>J_T</td>
+<td>tension ratio across the break</td>
+<td>≤ 1.6175</td>
+</tr>
+<tr>
+<td>Q, Q_BTB, Q tenor / end / total</td>
+<td>new ΣNT ÷ current ΣNT per region</td>
+<td>Well &lt; 1.017, Moderate &lt; 1.035, Weak &lt; 1.053</td>
+</tr>
+<tr>
+<td>Q_bass</td>
+<td>the same for the bass</td>
+<td>≤ 1.10; bands 27.5 / 55 / 82.5 ¢</td>
+</tr>
+<tr>
+<td>Λ balance</td>
+<td>bass against treble Z, in Z-cents (Z ratio 4 = 1200 ¢)</td>
+<td>compare design with now (Δ) on the same piano</td>
+</tr>
+<tr>
+<td>T_p^min</td>
+<td>lowest plain-wire tension</td>
+<td>floor 136.1 lbf</td>
+</tr>
+<tr>
+<td>Z_Bt, trunk slopes, lp-group gauge, gauge-step violations</td>
+<td>the design’s anchor points and gauge checks</td>
+<td>steps ≤ one gauge where required</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Q ranges.</strong> Bass 1..m_Bt−6, break m_Bt−5..m_Bt+6 (Q_BTB), tenor m_Bt+7..49, treble end 50..88, total 1..88. With keys below A0, the bass and the total start at the lowest key. The Q card shows the largest of tenor, end and total.</p>
+<p><strong>Λ in short.</strong> Λ = 944 ¢ means the bass geometric-mean Z is about 2.98 times the treble one. A Z_1 offset of x ¢ moves Λ by about x/2. It is a diagnosis only and does not drive the design.</p>
+<p><strong>Z profile (④).</strong> Z now and Z new on a log scale, note by note. The design should run smoothly from the bass, across the break, into the treble.</p>
+<p><strong>Breaking-load ratio (④, B%).</strong> The tension as a share of what the wire carries, for the current strings (read as Röslau) and the new ones. The floor is 39 % for every wire. The ceiling depends on the wire type: for plain wire Röslau 57.96, M 57.92, 0 56.75, 1 54.94 and XM 65.56 %; for cores, at the default offset of −50 ¢, 54.70, 54.67, 53.56, 51.86 and 61.88 %. A note over its ceiling is accepted, marked with an asterisk, when the geometric mean of its pair is within it.</p>
+<p><strong>How the wire type is chosen.</strong> From weak to strong the order is Paulello 1, 0, Röslau and M (almost equal), XM. The calculator keeps B% near the middle of the range of each type and avoids large steps. Between the two treble braces nothing weaker than Röslau or Paulello M is used, so that B% there does not rise above that of the factory strings. Below the lower brace, Paulello 0 ends before any note would pass 50 %. On the bass bridge XM is used only where Röslau or Paulello M would be over its ceiling. The type never changes T, Z or a diameter. The weights behind the choice are a convention of this calculator, set on the author’s own choices; use them as a first proposal.</p>
+<p><strong>Wire types by hand.</strong> Tap a point in the B% chart: the notes of the same gauge are selected. The buttons show the B% each type would give; press one to change the type, <em>Auto</em> to go back. <em>Copy the list</em> gives a text with every change.</p>
+<p><strong>Inharmonicity (④, I4).</strong> How far the harmonic two octaves up (the fourth partial) lies above its exact harmonic position, in cents. It is computed with Roberts’ formula (The Calculating Technician, chapter 6), which includes the stiffness of the core, the winding, and the bare core ends, taken here as 12.7 mm each. In chapter 11, where he also discusses the differences from Sanderson’s formula, Roberts writes that its main value lies not in exact absolute figures but in showing whether inharmonicity changes smoothly from note to note. Real values differ somewhat, but for this use the difference should not matter in practice.</p>
+<p><strong>Gauge table (⑤).</strong> One row per note: N, L, d / D now, B% now, T and Z now; d trunk, d new, T and Z new; Δ¢ (new against now); the wire type, B% new and I4 now → new; and the source of each value. <em>B% now</em> is the breaking-load ratio B, the tension as a share of the wire’s minimum load capacity on the Röslau basis: <em>under</em> below 39 %, <em>over</em> above 57.96 % (plain) or 54.7 % (core). <em>not rec.</em> marks a wound note outside the recommended limits.</p>
+<p><strong>Wound strings in the table.</strong> For wound notes the <em>d new</em> column shows <em>core d / D</em>. In the bass (1..m_Bt) the core d follows the rule of the Paper I supplement: d_1 from L_1, d_Bt from T_Bt, and a geometric interpolation in m + 3N gives a target for every note between them. The gauge cores are then chosen together: at most one gauge step between neighbours of one N, two or more notes on one core as far as possible, and a small step of I4 where N changes. On a steep scale such as Steinway D not every core can be shared; the notes box lists the cores used for one note only. D is the theoretical outer diameter (copper) that realizes the design Z. The bass core B% is for reference only; D/d above 5 is marked for checking. When the largest D/d is between 3 and 3.5, the choice of single or double winding is left to the string maker. Gap notes use the gap rule of section 6.</p>
+<h2 id="en-6">6. Gap study</h2>
+<p><em>Run gap study</em> in ⑥ designs the piano with 0, 2, 4 … wound treble-bridge bichords and lists every variant; <em>Proposed</em> runs it for you. Each row is one gap count n and one method.</p>
+<p><strong>Candidates.</strong> Without a factory gap: the as-built group boundaries above lp, up to 3 within 8 notes (Steinway B: 2, 4, 6). With a factory gap: also every n from 2 to the factory n, and the next as-built boundary above it (Tallinn: 2, 3, 4, 5, 6).</p>
+<p><strong>Methods.</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1</td>
+<td>plain gauges re-optimized above the new lp</td>
+</tr>
+<tr>
+<td>M1s</td>
+<td>as M1, with a gentler gap slope (only when J_Z sits on its floor)</td>
+</tr>
+<tr>
+<td>M1f</td>
+<td>as M1, lp gauge not thinner than the no-gap design</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>plain gauges kept from the no-gap design</td>
+</tr>
+<tr>
+<td>M2s</td>
+<td>as M2, with a gentler gap slope</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Columns.</strong> J_Z with grade, T_Bt, Q values, gap T (lowest–highest, with ok / allowed / not rec.), T lp·lp+1 (plain tension at the new lp), Cu wrap (can the gap strings be made in copper within the recommended limits), and notes. <em>show</em> draws that variant in ③–⑤.</p>
+<p><strong>Core limit.</strong> The field <em>core B%^upper offset</em> beside <em>Run gap study</em> (default −50 ¢) sets the recommended upper limit for the cores of gap strings: the plain-wire limit 57.96 % lowered by that many Z-cents, 54.7 % at −50 ¢. The same limit sets the <em>over</em> mark for cores in the gauge table.</p>
+<p><strong>Cores inside the gap.</strong> Neighbouring gap cores differ by one gauge step at most; the step is free across the bridge break. A gap string is within the recommended limits when its wrap wire is 0.235 mm or thicker and its core B% is within the core limit; otherwise it is marked not rec.</p>
+<p><strong>Marks in the notes column.</strong> <em>← proposed</em> = the variant the least-gap rule chooses. <em>factory n</em> = the factory layout re-designed by the same rules. <em>pins −k (share T lbf)</em> = hitch pins short (below).</p>
+<p><strong>Hitch pins.</strong> The calculator cannot see the hitch pins, so it counts them on the strict (low) side: one pin per wound string, and strings ÷ 2 rounded up for a plain group (a plain trichord single = 2, a pair = 3). Any layout that differs from the as-built one is marked <em>check on the piano</em>. Turning a plain pair into two wound bichords needs 4 pins where 3 exist; the shortage is met by hanging both eyes of one bichord on one pin (as in the Parsons GA1 retrofit) or by adding a pin. A shared pin carries 2 × T; loops of about 2 × 200 lbf are carried at lp in Steinway D and Seiler 206, so above 200 lbf the mark turns orange (<em>examine the pin and plate before sharing</em>).</p>
+<h2 id="en-7">7. Loading and exporting</h2>
+<p>Every export describes the design shown at that moment, so set the gap bar first.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>What it gives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Load CSV</td>
+<td>reads a survey file in the format of section 3 into ②, or a Result CSV of this calculator (see below)</td>
+</tr>
+<tr>
+<td>Result CSV</td>
+<td>the gauge table as a .csv download, also copied to the clipboard; lines starting with # carry the settings and results: the view shown (As built / Proposed / manual n), J_Z, Q, s^lp3, gap rate and tension, hitch pins</td>
+</tr>
+<tr>
+<td>SVG (paper style)</td>
+<td>the Z profile (with Λ on the third line), B%, I4 or all three in the paper’s figure style, as chosen in the list beside the button; <em>Copy SVG code</em> or <em>Download .svg</em></td>
+</tr>
+</tbody>
+</table></div>
+<p>The CSV opens in any spreadsheet. The # lines keep a design traceable: anyone can see which gap view and which settings produced it.</p>
+<p><strong>Sharing the data.</strong> A Result CSV can be loaded again with <em>Load CSV</em>. Passing on the file shares the same data, which makes it easier for several technicians to exchange views on one piano. The current strings, the settings, the gap and the wire types chosen by hand come back. The design is computed again and compared with the file, and any note that differs is named. An SVG cannot be loaded; it holds only the drawing.</p>
+<p><strong>Feedback.</strong> Reports of errors, suggestions and piano data can be sent to the author through a form. At the bottom of the page, press <em>Make report text</em>, read the text and copy it, then press <em>Open the form</em> and paste it there. The calculator sends nothing by itself. A reply or a fix cannot be promised. Please leave out the owner’s name.</p>
+<h2 id="en-8">8. Limits and what to check on the piano</h2>
+<p>The calculator sees only string data; anything on the plate, the bridges or the sound must be checked by the technician.</p>
+<p><strong>What it cannot know</strong></p>
+<ul>
+<li>Hitch pins: number, diameter and condition (it counts on the strict side and marks any change).</li>
+<li>Bridge and plate: bridge-pin spacing, notching, downbearing, plate struts near the break.</li>
+<li>Sound: Z describes the strings, not the soundboard or the hammers. Two designs with equal J_Z can sound different.</li>
+<li>Wire supply: the recommended gauge set and wound-string limits are assumed; check what your string maker can make and which wire types can be supplied.</li>
+</ul>
+<p><strong>Checks before ordering</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Measure every note within about 6 notes of the break, even when the rest is a simplified survey.</label></li>
+<li><label><input type="checkbox" />Count and inspect the hitch pins for any gap layout other than as built.</label></li>
+<li><label><input type="checkbox" />Confirm the bass and gap wound strings with the string maker (core, wire type, wrap, B%).</label></li>
+<li><label><input type="checkbox" />Read every line of the notes box and the gauge table flags (under / over / not rec.).</label></li>
+<li><label><input type="checkbox" />Compare Q with the current load: a raise above 1.035 needs a reason.</label></li>
+<li><label><input type="checkbox" />Decide the gap with the owner, after hearing the piano.</label></li>
+</ul>
+<p><strong>Verification of the calculator itself.</strong> Each release is checked on the nineteen instruments of the paper, eighteen measured pianos and one test case: the one-pass gauges, the gap regression set, the page text against the specification, and a browser run without errors. The scripts published with the calculator recompute every table and figure of the paper that comes from the calculator and compare them with the expected output.</p>
+<h2 id="en-9">9. Symbols and units</h2>
+<p>The impedance-like quantity Z of one note is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><msub><mi>K</mi><mi>Z</mi></msub><mspace width="0.167em"></mspace><msup><mi>N</mi><mi>α</mi></msup><mspace width="0.167em"></mspace><msup><mn>3</mn><mrow><mn>1</mn><mi>/</mi><mn>2</mn><mo>−</mo><mi>α</mi></mrow></msup><mspace width="0.167em"></mspace><mfrac><mi>T</mi><mrow><mi>F</mi><mi>′</mi><mi>L</mi></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>K</mi><mi>Z</mi></msub><mo>=</mo><mn>528</mn><mspace width="0.167em"></mspace><mn>937</mn><mo>,</mo><mspace width="1.0em"></mspace><mi>α</mi><mo>=</mo><mn>0.345</mn></mrow><annotation encoding="application/x-tex">
+Z = K_Z \, N^{\alpha} \, 3^{1/2-\alpha} \, \frac{T}{F&#39;L}, \qquad K_Z = 528\,937, \quad \alpha = 0.345
+</annotation></semantics></math></p>
+<p>and differences of Z are given in Z-cents, where a Z ratio of 4 is 1200 ¢.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>m</td>
+<td>note number (1 = A0, 88 = C8; keys below A0 are 0, −1, −2 …)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>N</td>
+<td>strings per note</td>
+<td>—</td>
+</tr>
+<tr>
+<td>L</td>
+<td>speaking length</td>
+<td>mm</td>
+</tr>
+<tr>
+<td>d, D</td>
+<td>wire or core diameter; outer diameter of a wound string</td>
+<td>mm</td>
+</tr>
+<tr>
+<td>T</td>
+<td>string tension</td>
+<td>lbf</td>
+</tr>
+<tr>
+<td>F′</td>
+<td>frequency of the note after restringing, with stretch</td>
+<td>Hz</td>
+</tr>
+<tr>
+<td>m_Bt</td>
+<td>highest wound note on the bass bridge</td>
+<td>—</td>
+</tr>
+<tr>
+<td>lp (PWT)</td>
+<td>lowest plain-wire note on the treble bridge</td>
+<td>—</td>
+</tr>
+<tr>
+<td>gap</td>
+<td>wound notes on the treble bridge, between m_Bt and lp</td>
+<td>notes</td>
+</tr>
+<tr>
+<td>J_Z</td>
+<td>Z jump from m_Bt to Z_lp^ref</td>
+<td>Z-¢</td>
+</tr>
+<tr>
+<td>J_Z^floor</td>
+<td>smallest allowed jump, 50 + Δcb(L_Bt)</td>
+<td>Z-¢</td>
+</tr>
+<tr>
+<td>s_bass, s_gap, s^lp3</td>
+<td>slopes of ln Z per note (bass line, gap, lp..lp+2)</td>
+<td>Z-¢ per note</td>
+</tr>
+<tr>
+<td>J_T</td>
+<td>tension ratio across the break</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Q</td>
+<td>new ΣNT ÷ current ΣNT for a region</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Λ</td>
+<td>mean ln Z of the bass minus that of the treble</td>
+<td>Z-¢</td>
+</tr>
+<tr>
+<td>B%</td>
+<td>breaking-load ratio: tension as a share of the wire’s load capacity: the minimum load 402·d^1.713 lbf for Röslau, also used to read the current strings. For Paulello it is a minimum load as well, worked out for this calculator: for M from the lowest strength published by the manufacturer, for XM, 0 and 1 an estimate, the smoothed nominal load × 0.969</td>
+<td>%</td>
+</tr>
+<tr>
+<td>I4</td>
+<td>how far the stiffness of the wire raises the harmonic two octaves up (fourth partial)</td>
+<td>¢</td>
+</tr>
+<tr>
+<td>T_p^min</td>
+<td>lowest plain-wire tension</td>
+<td>lbf</td>
+</tr>
+</tbody>
+</table></div>
+<p>One gauge step of 0.025 mm on a plain wire of diameter d changes Z by about 43.3/d ¢.</p>
+</article></div>
+<div class="doc" id="ja" lang="ja"><nav aria-label="目次"><b>目次</b><ol><li><a href="#ja-1">1. 目的と範囲</a></li><li><a href="#ja-2">2. クイックスタート</a></li><li><a href="#ja-3">3. 入力</a></li><li><a href="#ja-4">4. 実行と gap バー</a></li><li><a href="#ja-5">5. 結果の読み方</a></li><li><a href="#ja-6">6. gap スタディ</a></li><li><a href="#ja-7">7. 読み込みと出力</a></li><li><a href="#ja-8">8. 限界と、ピアノで確かめること</a></li><li><a href="#ja-9">9. 記号と単位</a></li></ol></nav><article><h1>P2-calc 使用説明書</h1><p class="sub">P2-calc v1.0 · 川村守人 · CC BY 4.0<br><a href="https://doi.org/10.5281/zenodo.25386244">doi.org/10.5281/zenodo.25386244</a></p>
+<p>英語版と同じ内容です(計算機 v1.0)。用語・記号は計算機の画面に合わせて英語表記を残しています。</p>
+<h2 id="ja-1">1. 目的と範囲</h2>
+<p>P2-calc は、既存のグランドピアノを全弦張り替えするときの弦設計を、いま張られている弦の調査から提案します。HTML ファイル 1 枚で、オフラインのままブラウザで動き、外部へは何も送信しません。本書は P2-calc v1.0 を対象とします。計算機、そのソースコード、論文の 19 台の入力ファイル、論文の表を再現するスクリプトは、論文(DOI <a href="https://doi.org/10.5281/zenodo.25386137">10.5281/zenodo.25386137</a>)とともに Zenodo で公開しています(DOI <a href="https://doi.org/10.5281/zenodo.25386244">10.5281/zenodo.25386244</a>)。計算機は GitHub にも置いてあります(<a href="https://github.com/cathedrale-engloutie/p2-calc" class="uri">https://github.com/cathedrale-engloutie/p2-calc</a>)。</p>
+<p><strong>行うこと</strong></p>
+<ul>
+<li>最低プレーン弦ノート(lp)から 88 番までのプレーン線径、高音駒上の巻線 gap ノート(ある場合)、1 番から低音/高音駒の切替点(m_Bt)までの低音 Z ラインを設計し直します。</li>
+<li>切替点での Z の跳び(J_Z)、負荷比 Q(新しい張力 ÷ 現在の張力)、バランス Λ、プレーン弦の張力下限や線径段差の確認結果を示します。</li>
+<li>巻線 gap ノート数の違う設計を比べ、そのうち 1 つを提案します(最小 gap 規則、least-gap rule)。</li>
+<li>各ノートの弦タイプ(Röslau または Paulello)を提案し、現在の弦と新しい弦の利用率 B% と非調和性 I4 を示します。</li>
+</ul>
+<p><strong>そのまま保つもの</strong></p>
+<p>フレーム、駒、発音長、弦の掛け方は現状のままとします。負荷比の基準は、いま張られている弦です。このフレームがそれを支えてきたことが分かっているからで、工場仕様ではありません。</p>
+<p><strong>このツールではないもの</strong></p>
+<p>確認用の設計であり、製作指示書ではありません。低音駒の巻線弦については、参考の芯線径 d(線材の刻み)と理論値の外径 D を示します。巻き線径は設計せず、最終の芯線と巻線は弦メーカーが決めます。最終判断は、実際の音を聴く現場の技術者とオーナーが行います。</p>
+<h2 id="ja-2">2. クイックスタート</h2>
+<p>5 つの手順で、調査したピアノから設計と図まで進みます。</p>
+<ol type="1">
+<li><strong>ピアノを読み込む。</strong> ① の <em>Sample</em> からサンプルを選ぶか、自分の調査表を ② に貼り付けます(書式は 3 章)。</li>
+<li><strong>ピッチを設定する。</strong> ① で <em>A4 now</em>(いまのピッチ)と <em>A4 after</em>(張り替え後に望むピッチ)を入力します。</li>
+<li><strong>▶ Calculate を押す。</strong> 結果が ③(カードと注記)、④(Z、B%、非調和性)、⑤(線径表)に出ます。</li>
+<li><strong>gap を見る。</strong> ③ の上の gap バーは <em>As built</em>(現状の構成)の設計を示します。<em>Proposed</em> で計算機の最小 gap 規則が提案する gap、− / + で巻線 gap ノートを 1 つ減らした/増やした設計を表示します(4 章)。</li>
+<li><strong>出力する。</strong> <em>Result CSV</em> で全数値を、<em>SVG (paper style)</em> で表示中の設計の図(Z、B%、I4、またはその全部)を出力します(7 章)。</li>
+</ol>
+<h2 id="ja-3">3. 入力</h2>
+<p>計算機に必要なのは、いま張られている弦の 1 ノート 1 行の表と、いくつかの設定です。</p>
+<p><strong>調査表(②)</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>列</th>
+<th>意味</th>
+<th>単位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>m</td>
+<td>ノート番号、1 = A0 … 88 = C8。A0 より下の鍵は 0、−1、−2 …</td>
+<td>—</td>
+</tr>
+<tr>
+<td>L</td>
+<td>発音長。アグラフ/カポの支点から前の駒ピンまでを、ほぼ両者の中心どうしで測る(発音長の側の縁どうしを測ってから半径分をまとめて足してもよい)</td>
+<td>mm</td>
+</tr>
+<tr>
+<td>d</td>
+<td>プレーン線の線径、または巻線弦の芯線径</td>
+<td>mm</td>
+</tr>
+<tr>
+<td>D</td>
+<td>巻線弦の外径。プレーン線は空欄</td>
+<td>mm</td>
+</tr>
+<tr>
+<td>N</td>
+<td>1 ノートの弦の本数。変わる所だけ書けば足りる</td>
+<td>—</td>
+</tr>
+<tr>
+<td>wr</td>
+<td>巻線弦の巻線材(copper / iron)。プレーン線は空欄</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>見出し行はあってもなくても構いません。音番号で始まらない行(楽器名など)は読み飛ばします。Paper I の計算機のファイルもそのまま読めますが、Paper I の「全表」形式のファイルは、m_Bt,m_N=2,m_N=3 の行とその下の 3 つの数の行を先に消してください。消さないと、計算機は「m20: L = 9」などの入力の誤りを出して止まります。</p>
+<p><strong>A0 より下の鍵。</strong> 88 鍵より多いピアノ(92 鍵の Bösendorfer 225 など)では、増えた鍵の行を m = 0、−1、−2、−3 として加えます。−8(C0)まで受け付けます。低音の Z ラインと芯線の曲線は、同じ傾きのまま A0 より下へ延ばします。Z_1 と d_1 の基準は A0 のままです。増えた鍵は Q_bass と Q_total に含め、Λ には含めません。ストレッチの曲線は、そこでは外挿した値です。簡易調査でも、これらの鍵は全部測ってください。</p>
+<p><strong>全数調査と簡易調査。</strong> <em>Full survey</em> は全ノートを使います。<em>Simplified survey</em> は選んだノートだけを使い、残りを補間します(多項式、または単調 3 次)。最小の点数では J_Z が最大 38.9 ¢ 動き、計測済み 18 台のうち 1 台で提案 gap 数が変わります。gap が問題になるピアノでは、切替点の近くを全数測ってください。</p>
+<p><strong>設定(①・②)</strong></p>
+<ul>
+<li><em>A4 now / after:</em> 負荷比 Q は <em>now</em> を基準にします。ピッチを上げると Q に (A4 after / A4 now)² が表れます。</li>
+<li><em>m_Bt:</em> 簡易調査のみ。低音駒の最高の巻線ノート(発音長が増える直前のノート)。</li>
+<li><em>m brace:</em> 全数調査でも簡易調査でも使います。各高音支柱の直前のノート(任意)。支柱では、同じ線径でも弦タイプを変えられます。入力した支柱は、1 本の弦を 2 音で分けるペアの切れ目にもなります。空欄なら、50 ± 4 と 70 ± 4 の範囲にある発音長の跳びから、参考として 2 か所を推定します。brace の両側に加えて、隣り合う音で駒ピンの並びに不規則さが見られる所も、その両側の音を測ってください。駒キャップの割れを避けるために駒ピンの位置をずらして打ってあることがあり、そこでは発音長が急に変わります。</li>
+<li><em>Wrap material:</em> 簡易調査で現在の低音弦を読むための copper / iron。全数調査では wr 列で与えます。新しい設計は copper のみです。</li>
+<li><em>Stretch:</em> Railsback(論文 I)または none。</li>
+<li><em>Stringing:</em> 既定はペア(ループ掛け)。単弦掛け(1 本ずつ)のピアノはここで指定します。<em>Eye singles</em> と <em>Triplets</em> はペアの中の例外を指定します。空欄なら発音長から推定します。</li>
+<li><em>Single trend s:</em> auto(推奨)、または数値で高音の傾きを 1 本に固定。</li>
+<li><em>Z_1 offset:</em> 技術者が最低音の Z を ¢ 単位でずらす値(5 章 Λ)。</li>
+<li><em>Wire (new design):</em> Mix(Röslau と Paulello XM、0、1。既定)、Röslau only、Paulello only(XM、M、0、1)から選びます。変わるのは B% だけで、計算した後でも切り替えられます。</li>
+</ul>
+<h2 id="ja-4">4. 実行と gap バー</h2>
+<p>▶ Calculate は常に <em>現状の構成(as built)</em>、つまり高音駒上の巻線ノート(gap)の数をいまのままにして設計します。その後、③ の上の gap バーで 3 通りの表示を切り替えます。どれを選んでも ③〜⑤ と SVG が描き直されます。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ボタン</th>
+<th>表示するもの</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>As built</td>
+<td>計測どおりの gap での設計(多くのピアノで 0)</td>
+</tr>
+<tr>
+<td>Proposed</td>
+<td>gap スタディ(6 章)を実行し、最小 gap 規則が選んだ gap を、理由とともにバーの横に表示</td>
+</tr>
+<tr>
+<td>− / +</td>
+<td>表示中の設計より巻線 gap ノートを 1 つ減らす/増やす(M1 法)。0〜12</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>最小 gap 規則(least-gap rule)。</strong> gap を提案するのは、gap 0 の設計で J_Z ≥ 154 ¢ かつ J_Z が J_Z^floor + 2|s_bass| を超える場合だけです。受け入れ可能な案のうち、J_Z がその閾値まで下がる最小の gap 数 n を選びます。受け入れ可能とは、Q の限度を満たし(Q がテナー・高音端・全体で 1.035 未満、境界で 1.053 未満、低音で 1.10 以下)、芯線が推奨範囲内、gap の張力が ok または allowed、lp..lp+2 の傾きが上限内であることです。閾値に届く案がなければ、J_Z が最小の案を選びます。これはこの計算機の計算規則であり、最終的な答えではありません。</p>
+<p><strong>工場 gap。</strong> gap 付きで作られたピアノ(Yamaha G2E、Tallinn など)では、− / + はまず工場の gap をいったん外し(その音はプレーン弦にし、工場の N を保つ)、そこへ巻線ペアを n 本加えます。工場 gap の内側ではどの n も選べ、その上では現状の掛け方を保ちます。</p>
+<p><strong>ペアの分割。</strong> 新しい lp が現状のペアの途中に来る場合は、注記欄にその旨が出ます。そのペアの残りは単弦掛けになります。掛けピンを確認してください(6 章)。</p>
+<h2 id="ja-5">5. 結果の読み方</h2>
+<p>まずカードを読み、次にその下の注記欄を読みます。設計が出す警告はすべて注記欄に並びます。</p>
+<p><strong>カード(③)</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>カード</th>
+<th>示すもの</th>
+<th>判断の目安</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>m_Bt / lp (PWT)</td>
+<td>駒の切替点と最低プレーン弦ノート。gap があれば gap の傾き、gap 張力、掛けピン</td>
+<td>gap 張力 ok ≥ 154.9 lbf、lp の張力 ≥ 141.7 lbf なら allowed ≥ 142.8 lbf</td>
+</tr>
+<tr>
+<td>T_Bt</td>
+<td>低音駒の最高ノートの張力</td>
+<td>下限 154.9 lbf(2 本弦)/ 136.1 lbf(3 本弦)</td>
+</tr>
+<tr>
+<td>J_Z (new)</td>
+<td>切替点での Z の跳び。基準は Z_lp^ref = max(lp・lp+1 の Z 幾何平均, lp..lp+2 の Z 幾何平均)。gap なしでは実際の Bt → lp の段差も表示</td>
+<td>Well &lt; 154、Moderate &lt; 263、Weak &lt; 450 ¢。J_Z^floor = 50 + Δcb を下回らない</td>
+</tr>
+<tr>
+<td>s^lp3</td>
+<td>lp..lp+2 の ln Z の傾き</td>
+<td>gap ありなら gap の傾き s_gap、なしなら低音の傾き s_bass より急でないこと(符号は問わない)</td>
+</tr>
+<tr>
+<td>J_T</td>
+<td>切替点での張力比</td>
+<td>≤ 1.6175</td>
+</tr>
+<tr>
+<td>Q, Q_BTB, Q tenor / end / total</td>
+<td>区間ごとの 新 ΣNT ÷ 現 ΣNT</td>
+<td>Well &lt; 1.017、Moderate &lt; 1.035、Weak &lt; 1.053</td>
+</tr>
+<tr>
+<td>Q_bass</td>
+<td>低音部の同じ比</td>
+<td>≤ 1.10、帯 27.5 / 55 / 82.5 ¢</td>
+</tr>
+<tr>
+<td>Λ balance</td>
+<td>低音と高音の Z の差。Z セント(Z 比 4 = 1200 ¢)</td>
+<td>同じピアノで設計と現状(Δ)を比べる</td>
+</tr>
+<tr>
+<td>T_p^min</td>
+<td>プレーン弦の最低張力</td>
+<td>下限 136.1 lbf</td>
+</tr>
+<tr>
+<td>Z_Bt、幹の傾き、lp 群の線径、線径段差違反</td>
+<td>設計の基準点と線径の確認</td>
+<td>必要な所で段差は 1 番手以内</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Q の範囲。</strong> 低音 1..m_Bt−6、境界 m_Bt−5..m_Bt+6(Q_BTB)、テナー m_Bt+7..49、高音端 50..88、全体 1..88。A0 より下の鍵がある場合、低音と全体は最も低い鍵から始まります。Q のカードは、テナー・高音端・全体のうち最大の値を示します。</p>
+<p><strong>Λ の要点。</strong> Λ = 944 ¢ は、低音の Z 幾何平均が高音の約 2.98 倍であることを意味します。Z_1 offset を x ¢ 動かすと Λ は約 x/2 動きます。Λ は診断用で、設計を動かしません。</p>
+<p><strong>Z プロファイル(④)。</strong> 現在の Z と新しい Z をノートごとに対数目盛で示します。設計は低音から切替点を越えて高音まで滑らかに続くはずです。</p>
+<p><strong>利用率(④、B%)。</strong> 張力が、その線の耐えられる荷重に占める割合です。現在の弦(Röslau とみなす)と新しい弦を並べて示します。下限は、どの線も 39 % です。上限は弦タイプで違います。プレーン線は Röslau 57.96、M 57.92、0 56.75、1 54.94、XM 65.56 %。芯線は、既定の −50 ¢ で 54.70、54.67、53.56、51.86、61.88 % です。上限を超えた音も、ペアの幾何平均が上限以内なら認め、アスタリスクを付けます。</p>
+<p><strong>弦タイプの選び方。</strong> 破断荷重の低い順に、Paulello 1、0、Röslau と M(ほぼ同じ)、XM です。計算機は、B% が各タイプの範囲の真ん中に近くなり、大きな段差ができないように選びます。2 本の高音支柱の間では、Röslau もしくは Paulello M より弱いタイプを使いません。B% を工場の弦より高くしないためです。低い方の支柱より下では、50 % を超える音が出る手前で Paulello 0 を終えます。低音駒では、Röslau もしくは Paulello M が上限を超えるときだけ XM を使います。弦タイプを変えても、T、Z、線径は変わりません。選び方の重みはこの計算機の取り決めで、著者自身の選択をもとに決めました。最初の提案として使ってください。</p>
+<p><strong>弦タイプを手で変える。</strong> B% の図の点を押すと、同じ線径のノートが選ばれます。ボタンには、各タイプにしたときの B% が出ます。押すとそのタイプに変わり、<em>Auto</em> で自動の選択に戻ります。<em>Copy the list</em> で、変えた所をすべて文章として写せます。</p>
+<p><strong>非調和性(④、I4)。</strong> 2 オクターブ上の倍音(第 4 部分音)が、完全な倍音の位置からどれだけ高い方へずれるかをセントで示します。計算には Roberts の式(The Calculating Technician、6 章)を使い、芯線の剛性、巻線、両端の裸の芯線(各 12.7 mm と仮定)の影響を含めています。Roberts は 11 章で Sanderson の式との違いにも触れ、この式の主な役割は、正確な絶対値を出すことではなく、非調和性が音から音へ滑らかに変わるかを見ることだと述べています。実際の値との間に多少の誤差はありますが、この使い方なら実用上の問題はないでしょう。</p>
+<p><strong>線径表(⑤)。</strong> 1 ノート 1 行。N、L、現在の d / D、現在の B%、現在の T と Z、幹の d、新しい d、新しい T と Z、Δ¢(新 − 現)、弦タイプ、新しい B%、I4(現在 → 新)、各値の出所。<em>B% now</em> は利用率(破断荷重比)B、つまり張力が線の最小破断荷重に占める割合(Röslau 基準)で、39 % 未満は <em>under</em>、57.96 %(プレーン)/ 54.7 %(芯線)を超えると <em>over</em> です。<em>not rec.</em> は推奨範囲外の巻線ノートです。</p>
+<p><strong>表の巻線弦。</strong> 巻線の音では <em>d new</em> の欄に <em>core d / D</em> を示します。低音(1..m_Bt)の芯線 d は Paper I の補遺の規則に従います:d_1 は L_1 から、d_Bt は T_Bt から決め、1 番と m_Bt の間は m + 3N による幾何補間で、ノートごとの目標を求めます。実際の線径の芯線は、低音全体をまとめて選びます。同じ N の中では隣と 1 番手以内とし、できるだけ 2 音以上で同じ芯線を使い、N が変わる所では I4 の段差を小さくします。Steinway D のように 1 音ごとの線径の変化が大きいピアノでは、すべての芯線を共有することはできません。1 音だけに使う芯線は注記欄に並びます。D は設計の Z を実現する理論値の外径(銅)です。低音の芯線の B% は参考表示で、D/d が 5 を超えると要確認の印が付きます。最大の D/d が 3 から 3.5 の間なら、一重巻きか二重巻きかは弦メーカーに任せます。gap の音は 6 章の gap の規則に従います。</p>
+<h2 id="ja-6">6. gap スタディ</h2>
+<p>⑥ の <em>Run gap study</em> は、高音駒上の巻線ペアを 0、2、4 … 本にした設計を作り、すべての案を一覧にします。<em>Proposed</em> もこれを実行します。各行は 1 つの gap 数 n と 1 つの方法です。</p>
+<p><strong>候補。</strong> 工場 gap なし: lp より上の現状の掛け方の境目のうち、8 ノート以内で最大 3 つ(Steinway B なら 2、4、6)。工場 gap あり: さらに 2 から工場の n までのすべての n と、その上の次の境目 1 つ(Tallinn なら 2、3、4、5、6)。</p>
+<p><strong>方法。</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>変わるもの</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1</td>
+<td>新しい lp より上のプレーン線径を最適化し直す</td>
+</tr>
+<tr>
+<td>M1s</td>
+<td>M1 と同じで、gap の傾きを緩める(J_Z が下限にあるときのみ)</td>
+</tr>
+<tr>
+<td>M1f</td>
+<td>M1 と同じで、lp の線径を gap なし設計より細くしない</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>gap なし設計のプレーン線径をそのまま使う</td>
+</tr>
+<tr>
+<td>M2s</td>
+<td>M2 と同じで、gap の傾きを緩める</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>列。</strong> J_Z と等級、T_Bt、Q の各値、gap T(最小〜最大、ok / allowed / not rec.)、T lp·lp+1(新しい lp でのプレーン張力)、Cu wrap(gap の巻線弦を推奨範囲内の銅巻で作れるか)、注記。<em>show</em> でその案を ③〜⑤ に表示します。</p>
+<p><strong>芯線の上限。</strong> <em>Run gap study</em> の横の <em>core B%^upper offset</em>(既定 −50 ¢)は、gap の弦の芯線の推奨上限を決めます。プレーン線の上限 57.96 % をその Z セントだけ下げた値で、−50 ¢ では 54.7 % です。線径表の芯線の <em>over</em> の印も同じ上限によります。</p>
+<p><strong>gap の中の芯線。</strong> gap の中では、隣り合う芯線の差を 1 番手以内にします。駒の切替点をまたぐ所は自由です。巻き線が 0.235 mm 以上で、芯線の B% が芯線の上限以内なら推奨範囲内です。それ以外には not rec. が付きます。</p>
+<p><strong>注記欄の印。</strong> <em>← proposed</em> は最小 gap 規則が選ぶ案。<em>factory n</em> は工場の構成を同じ規則で設計し直した案。<em>pins −k (share T lbf)</em> は掛けピン不足(下記)。</p>
+<p><strong>掛けピン。</strong> 計算機は掛けピンを見られないので、厳しい側で数えます。巻線弦は 1 本につき 1 本、プレーン弦の群は 弦の本数 ÷ 2 の切り上げ(3 本弦の単弦掛け = 2、ペア = 3)。現状と違う構成にはすべて <em>check on the piano</em> が付きます。プレーンのペアを巻線ペア 2 組に替えると、3 本しかない所に 4 本が要ります。不足は、1 組の巻線ペアの 2 つのアイを 1 本のピンに掛ける(Parsons の GA1 改造例)か、ピンを足して補います。共用ピンには 2 × T が掛かります。Steinway D や Seiler 206 の lp では約 2 × 200 lbf のループが実績として掛かっているので、200 lbf を超えると印が橙色(<em>共用の前にピンとフレームを確認</em>)になります。</p>
+<h2 id="ja-7">7. 読み込みと出力</h2>
+<p>出力はすべて、その時点で表示中の設計を表します。先に gap バーを合わせてください。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ボタン</th>
+<th>得られるもの</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Load CSV</td>
+<td>3 章の書式の調査ファイルを ② に読み込む。この計算機の Result CSV も読み込める(下記)</td>
+</tr>
+<tr>
+<td>Result CSV</td>
+<td>線径表を .csv で保存し、クリップボードにも複写。# で始まる行に設定と結果: 表示中の構成(As built / Proposed / 手動 n)、J_Z、Q、s^lp3、gap の傾きと張力、掛けピン</td>
+</tr>
+<tr>
+<td>SVG (paper style)</td>
+<td>論文の図の体裁で、Z プロファイル(3 行目に Λ)、B%、I4、またはその全部。内容はボタンの横の一覧で選ぶ。<em>Copy SVG code</em> または <em>Download .svg</em></td>
+</tr>
+</tbody>
+</table></div>
+<p>CSV は表計算ソフトで開けます。# 行があるので、どの gap 表示とどの設定でその設計が出たか、誰でも追えます。</p>
+<p><strong>データを共有する。</strong> Result CSV は <em>Load CSV</em> でもう一度読み込めます。ファイルを渡せば同じデータを共有できるので、複数の技術者が 1 台のピアノについて意見を交わしやすくなります。現在の弦、設定、gap、手で選んだ弦タイプが戻ります。設計は計算し直してファイルと比べ、違うノートがあれば番号を示します。SVG は図だけなので、読み込めません。</p>
+<p><strong>ご意見を送る。</strong> 不具合の報告、ご提案、ピアノのデータは、フォームで著者に送れます。画面の一番下で <em>Make report text</em> を押し、出てきた文を読んでからコピーし、<em>Open the form</em> で開くフォームに貼り付けてください。計算機が自動で送ることはありません。返信や修正はお約束できません。所有者のお名前は書かないでください。</p>
+<h2 id="ja-8">8. 限界と、ピアノで確かめること</h2>
+<p>計算機が見ているのは弦のデータだけです。フレーム、駒、音に関わることは技術者が確かめます。</p>
+<p><strong>計算機が知り得ないこと</strong></p>
+<ul>
+<li>掛けピン: 本数、径、状態(厳しい側で数え、変更があれば印を付けます)。</li>
+<li>駒とフレーム: 駒ピン間隔、駒の刻み、ダウンベアリング、切替点近くの支柱。</li>
+<li>音: Z は弦を表し、響板やハンマーは表しません。J_Z が同じ二つの設計でも音は違い得ます。</li>
+<li>線材の入手: 推奨の線径列と巻線弦の限度を前提にしています。弦メーカーで作れるか、その弦タイプが手に入るかを確かめてください。</li>
+</ul>
+<p><strong>発注前の確認</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />簡易調査でも、切替点の前後約 6 ノートは全数測る。</label></li>
+<li><label><input type="checkbox" />現状と違う gap 構成なら、掛けピンを数えて点検する。</label></li>
+<li><label><input type="checkbox" />低音と gap の巻線弦(芯線、弦タイプ、巻線、B%)を弦メーカーと確認する。</label></li>
+<li><label><input type="checkbox" />注記欄の全行と、線径表の印(under / over / not rec.)を読む。</label></li>
+<li><label><input type="checkbox" />Q を現在の負荷と比べる。1.035 を超える増加には理由が要る。</label></li>
+<li><label><input type="checkbox" />ピアノの音を聴いたうえで、オーナーと gap を決める。</label></li>
+</ul>
+<p><strong>計算機自体の検証。</strong> 各版は論文の 19 台(計測済み 18 台と試験用の 1 台)で確認しています: ワンパスの線径、gap 回帰セット、仕様と画面テキストの照合、ブラウザでのエラーなし実行。計算機とともに公開したスクリプトは、論文のうち計算機で求めた表と図をすべて計算し直し、期待される出力と照合します。</p>
+<h2 id="ja-9">9. 記号と単位</h2>
+<p>1 ノートの Z は次式で、</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><msub><mi>K</mi><mi>Z</mi></msub><mspace width="0.167em"></mspace><msup><mi>N</mi><mi>α</mi></msup><mspace width="0.167em"></mspace><msup><mn>3</mn><mrow><mn>1</mn><mi>/</mi><mn>2</mn><mo>−</mo><mi>α</mi></mrow></msup><mspace width="0.167em"></mspace><mfrac><mi>T</mi><mrow><mi>F</mi><mi>′</mi><mi>L</mi></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>K</mi><mi>Z</mi></msub><mo>=</mo><mn>528</mn><mspace width="0.167em"></mspace><mn>937</mn><mo>,</mo><mspace width="1.0em"></mspace><mi>α</mi><mo>=</mo><mn>0.345</mn></mrow><annotation encoding="application/x-tex">
+Z = K_Z \, N^{\alpha} \, 3^{1/2-\alpha} \, \frac{T}{F&#39;L}, \qquad K_Z = 528\,937, \quad \alpha = 0.345
+</annotation></semantics></math></p>
+<p>Z の差は Z セント(Z 比 4 = 1200 ¢)で表します。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>記号</th>
+<th>意味</th>
+<th>単位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>m</td>
+<td>ノート番号(1 = A0、88 = C8。A0 より下の鍵は 0、−1、−2 …)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>N</td>
+<td>1 ノートの弦の本数</td>
+<td>—</td>
+</tr>
+<tr>
+<td>L</td>
+<td>発音長</td>
+<td>mm</td>
+</tr>
+<tr>
+<td>d, D</td>
+<td>線径または芯線径、巻線弦の外径</td>
+<td>mm</td>
+</tr>
+<tr>
+<td>T</td>
+<td>弦の張力</td>
+<td>lbf</td>
+</tr>
+<tr>
+<td>F′</td>
+<td>張り替え後のノートの周波数(ストレッチ込み)</td>
+<td>Hz</td>
+</tr>
+<tr>
+<td>m_Bt</td>
+<td>低音駒の最高の巻線ノート</td>
+<td>—</td>
+</tr>
+<tr>
+<td>lp (PWT)</td>
+<td>高音駒の最低のプレーン弦ノート</td>
+<td>—</td>
+</tr>
+<tr>
+<td>gap</td>
+<td>m_Bt と lp の間で高音駒に掛かる巻線ノート</td>
+<td>ノート</td>
+</tr>
+<tr>
+<td>J_Z</td>
+<td>m_Bt から Z_lp^ref への Z の跳び</td>
+<td>Z-¢</td>
+</tr>
+<tr>
+<td>J_Z^floor</td>
+<td>許される最小の跳び、50 + Δcb(L_Bt)</td>
+<td>Z-¢</td>
+</tr>
+<tr>
+<td>s_bass, s_gap, s^lp3</td>
+<td>ln Z のノートあたりの傾き(低音ライン、gap、lp..lp+2)</td>
+<td>Z-¢ / ノート</td>
+</tr>
+<tr>
+<td>J_T</td>
+<td>切替点での張力比</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Q</td>
+<td>区間ごとの 新 ΣNT ÷ 現 ΣNT</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Λ</td>
+<td>低音の ln Z 平均 − 高音の ln Z 平均</td>
+<td>Z-¢</td>
+</tr>
+<tr>
+<td>B%</td>
+<td>利用率(破断荷重比):線の耐えられる荷重に対する張力の割合。Röslau と現在の弦は最小破断荷重 402·d^1.713 lbf を使う。Paulello も最小の値で、この計算機のために求めた。M は製造元が公表する最小の強さから求め、XM、0、1 は公称荷重を均して 0.969 を掛けた推定値とした</td>
+<td>%</td>
+</tr>
+<tr>
+<td>I4</td>
+<td>2 オクターブ上の倍音(第 4 部分音)が、弦の剛性のために上へずれる量</td>
+<td>¢</td>
+</tr>
+<tr>
+<td>T_p^min</td>
+<td>プレーン弦の最低張力</td>
+<td>lbf</td>
+</tr>
+</tbody>
+</table></div>
+<p>プレーン線の 0.025 mm(1 番手)の差は、線径 d で Z を約 43.3/d ¢ 変えます。</p>
+</article></div></main></body></html>

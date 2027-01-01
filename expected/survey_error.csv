@@ -1,0 +1,39 @@
+every,file,instrument,points,J_full,J_simplified,dJ,Q_full,Q_simplified,dQ,grade_changed,gap_full,gap_simplified
+0,tallinn_pf_parlour.csv,Tallinn PF Parlour,36,197.6,197.6,0.0,1.0310,1.0307,-0.0002,false,5,5
+0,boesendorfer_225_42k.csv,Bösendorfer 225 #42k,46,143.1,143.1,0.0,1.0167,1.0167,-0.0000,false,0,0
+0,boesendorfer_225_43k.csv,Bösendorfer 225 #43k,44,60.6,60.4,-0.2,1.0165,1.0150,-0.0015,false,0,0
+0,boesendorfer_200_40k.csv,Bösendorfer 200 #40k,40,59.4,59.4,0.0,1.0315,1.0315,-0.0000,false,0,0
+0,feurich_188.csv,Feurich,30,146.7,185.6,38.9,1.0299,1.0183,-0.0116,true,0,2
+0,kawai_kg6c.csv,Kawai KG6C,32,99.1,99.1,0.0,0.9968,0.9967,-0.0002,false,0,0
+0,overs_225.csv,Overs 225,69,67.4,67.4,0.0,1.0008,1.0008,0.0000,false,0,0
+0,seiler_206.csv,Seiler 206,34,77.8,77.8,0.0,1.0069,1.0043,-0.0026,false,0,0
+0,steinway_d_hm.csv,Steinway D HM,31,57.5,56.1,-1.4,0.9955,0.9971,0.0015,false,0,0
+0,steinway_d_ny_1923.csv,Steinway D NY,31,50.9,50.9,0.0,1.0104,1.0020,-0.0084,false,0,0
+0,steinway_b.csv,Steinway B,32,335.9,335.9,0.0,0.9953,1.0164,0.0211,false,6,6
+0,steinway_l.csv,Steinway L,26,214.1,185.2,-28.9,1.0179,1.0151,-0.0027,true,2,2
+0,weber_1918.csv,Weber,24,174.7,174.7,0.0,1.0144,1.0145,0.0001,false,0,0
+0,yamaha_c3a.csv,Yamaha C3A,30,196.6,204.6,8.0,1.0181,1.0120,-0.0061,true,2,2
+0,yamaha_c3b.csv,Yamaha C3B,27,121.9,114.9,-7.0,1.0060,1.0059,-0.0002,false,0,0
+0,yamaha_c7.csv,Yamaha C7,31,299.5,299.5,0.0,1.0345,1.0345,-0.0000,false,6,6
+0,yamaha_c7b.csv,Yamaha C7B,30,311.0,309.0,-2.0,1.0043,1.0085,0.0042,false,4,4
+0,yamaha_g2e.csv,Yamaha G2E,31,188.0,188.0,0.0,1.0240,1.0180,-0.0060,false,4,4
+4,tallinn_pf_parlour.csv,Tallinn PF Parlour,46,197.6,197.6,0.0,1.0310,1.0309,-0.0000,false,5,6
+4,boesendorfer_225_42k.csv,Bösendorfer 225 #42k,59,143.1,143.1,0.0,1.0167,1.0167,-0.0000,false,0,0
+4,boesendorfer_225_43k.csv,Bösendorfer 225 #43k,57,60.6,60.6,0.0,1.0165,1.0165,-0.0000,false,0,0
+4,boesendorfer_200_40k.csv,Bösendorfer 200 #40k,48,59.4,59.4,0.0,1.0315,1.0315,-0.0000,false,0,0
+4,feurich_188.csv,Feurich,45,146.7,146.7,0.0,1.0299,1.0299,0.0000,false,0,0
+4,kawai_kg6c.csv,Kawai KG6C,45,99.1,99.1,0.0,0.9968,1.0002,0.0034,false,0,0
+4,overs_225.csv,Overs 225,73,67.4,67.4,0.0,1.0008,1.0008,0.0000,false,0,0
+4,seiler_206.csv,Seiler 206,47,77.8,77.8,0.0,1.0069,1.0044,-0.0025,false,0,0
+4,steinway_d_hm.csv,Steinway D HM,43,57.5,56.1,-1.5,0.9955,0.9928,-0.0028,false,0,0
+4,steinway_d_ny_1923.csv,Steinway D NY,43,50.9,50.9,0.0,1.0104,1.0053,-0.0051,false,0,0
+4,steinway_b.csv,Steinway B,47,335.9,335.9,0.0,0.9953,0.9952,-0.0001,false,6,6
+4,steinway_l.csv,Steinway L,44,214.1,213.5,-0.6,1.0179,1.0179,0.0000,false,2,2
+4,weber_1918.csv,Weber,39,174.7,174.7,0.0,1.0144,1.0144,0.0000,false,0,0
+4,yamaha_c3a.csv,Yamaha C3A,46,196.6,204.6,8.0,1.0181,1.0181,-0.0000,false,2,2
+4,yamaha_c3b.csv,Yamaha C3B,44,121.9,121.9,0.0,1.0060,1.0060,-0.0000,false,0,0
+4,yamaha_c7.csv,Yamaha C7,44,299.5,299.5,0.0,1.0345,1.0345,-0.0000,false,6,6
+4,yamaha_c7b.csv,Yamaha C7B,43,311.0,263.3,-47.7,1.0043,1.0211,0.0168,true,4,4
+4,yamaha_g2e.csv,Yamaha G2E,48,188.0,188.0,0.0,1.0240,1.0118,-0.0122,true,4,4
+summary,0,max|dJ| 38.9,max|dQ| 0.021,grade changed 3/18,gap changed 1/18
+summary,4,max|dJ| 47.7,max|dQ| 0.017,grade changed 2/18,gap changed 1/18

@@ -1,0 +1,20 @@
+file,instrument,single,triplets,source,citation,braces
+tallinn_pf_parlour.csv,Tallinn PF Parlour,false,[],published,"Engelbrecht et al., Proc. Estonian Acad. Sci. Eng. 5(2):155-167, 1999 (values transcribed)",
+boesendorfer_225_42k.csv,Bösendorfer 225 #42k,true,[],partial (author survey; remaining notes interpolated),,
+boesendorfer_225_43k.csv,Bösendorfer 225 #43k,true,[],colleague A (technician survey),,
+boesendorfer_200_40k.csv,Bösendorfer 200 #40k,true,[],partial (author survey; remaining notes interpolated),,48 67
+feurich_188.csv,Feurich,false,[],full (author survey),,49 68
+kawai_kg6c.csv,Kawai KG6C,false,[],lecture material prepared by K. Okamoto (Shonan Piano Kobo),,
+overs_225.csv,Overs 225,true,[],partial; reconstructed by the author,"R. E. Overs, published partial values, photographs and Z graphs (values reconstructed)",
+seiler_206.csv,Seiler 206,false,[],full (author survey),,52 70
+steinway_d_hm.csv,Steinway D HM,false,"[[35, 36, 37]]",colleague A (technician survey),,53 71
+steinway_d_ny_1923.csv,Steinway D NY,false,"[[35, 36, 37]]",published,"D. Roberts, The Calculating Technician, 1990 (values transcribed)",53 71
+steinway_b.csv,Steinway B,false,[],partial (author survey; remaining notes interpolated),,51 68
+steinway_l.csv,Steinway L,false,[],J. Delacour (wound strings); published technician spreadsheet (plain-wire speaking lengths),shared publicly in an online technicians' discussion,
+weber_1918.csv,Weber,false,[],published,"ViGAWorld-FR, Piano-Scale-Design (GitHub), example data (values transcribed)",
+yamaha_c3a.csv,Yamaha C3A,false,[],partial (author survey; remaining notes interpolated),,
+yamaha_c3b.csv,Yamaha C3B,false,[],partial (author survey; remaining notes interpolated),,
+yamaha_c7.csv,Yamaha C7,false,[],colleague B (technician survey),,52 70
+yamaha_c7b.csv,Yamaha C7B,false,[],colleague B (technician survey),,52 70
+yamaha_g2e.csv,Yamaha G2E,false,[],full (author survey),,54 71
+schiller_baby_grand_1930s.csv,"Schiller baby-grand 1930s (light tension, irregular)",false,[],colleague B (test case),,52 71
