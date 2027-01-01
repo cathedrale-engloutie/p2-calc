@@ -11,7 +11,7 @@ One-Pass Procedure Based on the Loudness Factor」第1版,2027年1月(Paper II)�
 ## 中身
 
 - `p2calc_v1.0.html`:計算機本体。1 ファイルで,ブラウザで開くだけで動く(インストール・通信なし)。
-- `src/`:HTML に埋め込まれているのと同じ計算部(p2core.js)・画面(ui.html)と,簡略測定から全音の表を作り直す survey.js。wire.js・charts.js・io.js は,完成した設計の弦タイプ・利用率 B%・非調和性 I4 の表示,報告文,結果ファイルの読み込みで,設計は変えない。全タイプの破断荷重の式(論文の付録)は wire.js にある。build.py は HTML を組み立てる。
+- `src/`:HTML に埋め込まれているのと同じ計算部(p2core.js)・画面(ui.html)と,簡略測定から全音の表を作り直す survey.js。wire.js・charts.js・io.js は,完成した設計の弦タイプ・利用率 B%・インハーモニシティ I4 の表示,報告文,結果ファイルの読み込みで,設計は変えない。全タイプの破断荷重の式(論文の付録)は wire.js にある。build.py は HTML を組み立てる。
 - `inputs/`:19 台の入力ファイル(88 音,`m,L,d,D,N,wr` = 音番号,発音長 mm,芯線または裸線の径 mm,巻線の外径 mm,同音弦数,巻線の材質)と,出典を書いた index.csv。index.csv の braces は,各高音支柱のすぐ下の音(分かっている 10 台)。Bösendorfer 225 の 2 台には A0 より下の鍵(m = 0〜−3)も入れてあるが,論文の表は 1〜88 番で計算する。
 - `scripts/`:論文の表と図を作り直すスクリプト。`expected/` は各スクリプトが出すべき結果。
 - `doc/`:作業用の仕様書 specification_ja.md(日本語、規則とその分類 [D]/[E]/[C]/[H])と、利用者の手引き(ブラウザで開く p2calc_manual.html(英日)と、同じ内容の PDF/A-2u、p2calc_manual_en.pdf / _ja.pdf)。仕様書と `src/p2core.js` が食い違うときはソースが正しい。
